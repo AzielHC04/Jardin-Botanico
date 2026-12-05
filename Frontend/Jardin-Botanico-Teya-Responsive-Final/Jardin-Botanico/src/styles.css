@@ -1072,3 +1072,95 @@ app-admin-experiencias label:is(.btn-subir,.btn-agregar-galeria,.btn-subir-image
     max-width: 100%;
   }
 }
+
+/* =============================================================
+   TEYA | Correccion final de desbordes en Home (telefonos)
+   El contenedor tenia width:100% mas padding con content-box.
+   Las tarjetas y acciones tambien sumaban padding al ancho 100%.
+   Limitar estas reglas a app-home evita alterar los demas modulos.
+   ============================================================= */
+app-home .home-container {
+  box-sizing: border-box;
+}
+app-home .home-container .home-orientacion,
+app-home .home-container .orientacion-grid,
+app-home .home-container .orientacion-card,
+app-home .home-container .visit-section,
+app-home .home-container .visit-content,
+app-home .home-container .visit-actions,
+app-home .home-container .btn-visit-primary,
+app-home .home-container .btn-visit-secondary {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  app-home .home-container {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 14px;
+  }
+  app-home .home-container .home-orientacion {
+    width: 100%;
+    max-width: 100%;
+    padding: 22px 18px !important;
+  }
+  app-home .home-container .orientacion-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    min-width: 0;
+  }
+  app-home .home-container .orientacion-card,
+  app-home .home-container .orientacion-card:last-child {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    grid-column: auto !important;
+  }
+  app-home .home-container .orientacion-card :is(h3,p,.orientacion-link,.orientacion-numero) {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  app-home .home-container .visit-section {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 30px 24px;
+    gap: 25px;
+  }
+  app-home .home-container .visit-content {
+    width: 100%;
+    max-width: 100%;
+  }
+  app-home .home-container .visit-content :is(h2,p,address) {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  app-home .home-container .visit-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    gap: 12px;
+  }
+  app-home .home-container .visit-actions :is(.btn-visit-primary,.btn-visit-secondary) {
+    display: flex;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 16px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  app-home .home-container .home-orientacion { padding-inline: 15px !important; }
+  app-home .home-container .visit-section { padding-inline: 19px; }
+}
