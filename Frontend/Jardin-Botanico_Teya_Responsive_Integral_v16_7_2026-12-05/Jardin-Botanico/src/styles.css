@@ -630,3 +630,264 @@ app-experiencia-detalle .recursos :is(a,button,textarea,select):focus-visible{ou
     min-height: 490px !important;
   }
 }
+
+/* =============================================================
+   TEYA v16.7 | Adaptacion movil de todas las vistas
+   Preferir reglas estructurales y locales frente a alturas o anchos
+   de escritorio. No modifica flujos de Angular, pagos ni datos.
+   ============================================================= */
+@media (max-width: 740px) {
+  /* Home: el CSS global de orientacion era mas especifico que los
+     breakpoints del componente y mantenia tres columnas en telefono. */
+  app-home .home-container .home-orientacion {
+    padding: clamp(18px, 5vw, 26px) !important;
+    max-width: 100%;
+  }
+  app-home .home-container .orientacion-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+    width: 100%;
+  }
+  app-home .home-container .orientacion-card,
+  app-home .home-container .orientacion-card:last-child {
+    grid-column: auto !important;
+    min-width: 0;
+    width: 100%;
+    padding: 22px 20px;
+  }
+  app-home .home-container .orientacion-card :is(h3,p,span) {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  app-home .home-container .orientacion-card h3 {
+    font-size: clamp(1.3rem, 5.4vw, 1.55rem);
+  }
+  app-home .home-container .orientacion-instituciones {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Carrusel: nada debe sobresalir del marco, incluso si el
+     administrador introduce un texto de CTA mas extenso. */
+  .teya-hero.teya-hero--home {
+    height: auto !important;
+    min-height: 560px !important;
+    width: calc(100% - 0px) !important;
+    max-width: 100% !important;
+    left: auto;
+    transform: none;
+    margin-inline: auto !important;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .teya-hero.teya-hero--home .banner-overlay {
+    position: relative;
+    min-height: 560px;
+    height: auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 48px 22px 96px !important;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .teya-hero.teya-hero--home .banner-overlay :is(h1,p) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .teya-hero.teya-hero--home .banner-overlay h1 {
+    font-size: clamp(2.05rem, 9vw, 3.1rem) !important;
+    line-height: 1.12 !important;
+  }
+  .teya-hero.teya-hero--home .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px 14px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .teya-hero.teya-hero--home .hero-actions :is(.btn-primary,.btn-secondary-light) {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    width: auto;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .teya-hero.teya-hero--home .hero-actions .btn-primary {
+    padding: 11px 17px;
+    border-radius: 11px;
+  }
+  .teya-hero.teya-hero--home .hero-actions .btn-secondary-light {
+    padding: 10px 2px;
+  }
+  .teya-hero.teya-hero--home .hero-controls {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    width: max-content;
+    max-width: calc(100% - 36px);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  .teya-hero.teya-hero--home .hero-control-arrow {
+    flex-shrink: 0;
+    width: 35px;
+    min-width: 35px;
+    height: 35px;
+  }
+  .teya-hero.teya-hero--home .hero-pagination {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .teya-hero.teya-hero--home .hero-pagination button {
+    width: 24px;
+    min-width: 24px;
+  }
+  .teya-hero.teya-hero--home .hero-playback {
+    flex-shrink: 0;
+    min-height: 35px;
+    padding-inline: 9px;
+  }
+
+  /* Los heroes internos comparten el mismo margen visual sin forzar
+     una altura fija cuando el texto administrable es extenso. */
+  .teya-hero.teya-hero--eventos,
+  .teya-hero.teya-hero--experiencias,
+  .teya-hero.teya-hero--jardin,
+  .teya-hero.teya-hero--visitas-escolares,
+  .teya-hero.teya-hero--contacto {
+    width: calc(100vw - 24px) !important;
+    min-height: 390px !important;
+    height: auto !important;
+    max-width: none !important;
+    box-sizing: border-box;
+  }
+  .teya-hero :is(.hero-interior,.hero-contenido,.hero-copy) {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .teya-hero :is(h1,h2,p) { overflow-wrap: anywhere; }
+  .teya-hero :is(.hero-acciones,.hero-actions) > :is(a,button) {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Contenido: no obligar a que grids, formularios e imagenes
+     conserven medidas de escritorio. */
+  :is(app-home,app-eventos,app-experiencias,app-jardin,
+      app-visitas-escolares,app-contacto,app-flora-catalogo,
+      app-flora-ficha,app-mi-cuenta,app-reserva-detalle,
+      app-ticket-reserva,app-legal,app-seguridad-cuenta) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :is(app-home,app-eventos,app-experiencias,app-jardin,
+      app-visitas-escolares,app-contacto,app-flora-catalogo,
+      app-flora-ficha,app-mi-cuenta,app-reserva-detalle,
+      app-ticket-reserva,app-legal,app-seguridad-cuenta) :is(
+      img,video,iframe,canvas,svg) {
+    max-width: 100%;
+  }
+  :is(app-home,app-eventos,app-experiencias,app-jardin,
+      app-visitas-escolares,app-contacto,app-flora-catalogo,
+      app-flora-ficha,app-mi-cuenta,app-reserva-detalle,
+      app-ticket-reserva,app-legal,app-seguridad-cuenta) :is(
+      input:not([type="checkbox"]):not([type="radio"]),textarea,select) {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  :is(app-home,app-eventos,app-experiencias,app-jardin,
+      app-visitas-escolares,app-contacto,app-flora-catalogo,
+      app-flora-ficha,app-mi-cuenta,app-reserva-detalle,
+      app-ticket-reserva,app-legal,app-seguridad-cuenta) :is(
+      h1,h2,h3,p,dd) {
+    overflow-wrap: break-word;
+  }
+
+  /* Administracion: tarjetas adaptables y tablas desplazables
+     sin cortar columnas ni achicar el formulario entero. */
+  .teya-admin .teya-contenido,
+  .teya-admin .teya-modulo,
+  .teya-admin .teya-modulo > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .teya-admin .teya-modulo :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select) {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .teya-admin .teya-modulo :is(.teya-card,.teya-page-hero,.admin-page,.panel,.editor-panel) {
+    min-width: 0;
+  }
+  .teya-admin .teya-modulo :is(img,video,iframe) { max-width: 100%; }
+  .teya-admin .teya-modulo :is(.tabla-contenedor,.tabla-wrapper,.table-container,.table-responsive) {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .teya-admin .teya-modulo :is(.tabla-contenedor,.tabla-wrapper,.table-container,.table-responsive) table {
+    width: 100%;
+  }
+}
+
+@media (min-width: 741px) and (max-width: 920px) {
+  app-home .home-container .orientacion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  app-home .home-container .orientacion-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 380px) {
+  .teya-hero.teya-hero--home .banner-overlay { padding-inline: 18px !important; }
+  .teya-hero.teya-hero--home .hero-controls { left: 14px; right: 14px; max-width: calc(100% - 28px); }
+  app-home .home-container .home-orientacion { padding-inline: 16px !important; }
+}
+
+/* Detalles de formularios y comprobantes en telefonos pequenos. */
+@media (max-width: 600px) {
+  app-ticket-reserva .ticket-datos,
+  app-ticket-reserva .ticket-estados {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  app-ticket-reserva .ticket-acciones {
+    padding-inline: 18px;
+  }
+  app-ticket-reserva .ticket-acciones > :is(button,a) {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  app-ticket-reserva .ticket-token code {
+    font-size: .82rem;
+    letter-spacing: .015em;
+    overflow-wrap: anywhere;
+  }
+  app-visitas-escolares .campos-escolares,
+  app-visitas-escolares .pasos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  app-visitas-escolares .hero-acciones > :is(a,button) {
+    min-width: 0;
+  }
+  .teya-admin .teya-superior .superior-izquierda,
+  .teya-admin .teya-superior .superior-izquierda > div {
+    min-width: 0;
+  }
+  .teya-admin .teya-superior h1 {
+    overflow-wrap: anywhere;
+  }
+  .teya-admin .teya-modulo :is(.teya-btn,button) {
+    max-width: 100%;
+  }
+}
