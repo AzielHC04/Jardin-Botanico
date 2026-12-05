@@ -631,6 +631,187 @@ app-experiencia-detalle .recursos :is(a,button,textarea,select):focus-visible{ou
   }
 }
 
+
+
+/* v16.9: ajustes presupuestos CSS sin ampliar el limite Angular */
+/* Reglas editoriales home migradas desde componente; limitadas a app-home. */
+app-home{--color-text-muted:#586d63}
+app-home .home-container{max-width:1320px;padding:28px clamp(16px,3vw,38px) 80px;font-family:"Nunito Sans",sans-serif}
+app-home .hero-banner{height:clamp(470px,52vw,610px);border-radius:26px;box-shadow:0 18px 44px rgba(11,43,34,.13)}
+app-home .banner-overlay{padding:clamp(26px,5vw,70px);padding-bottom:clamp(64px,7vw,88px);background:linear-gradient(90deg,rgba(6,29,22,.89),rgba(6,29,22,.39) 75%),linear-gradient(0deg,rgba(6,29,22,.38),transparent 65%)}
+app-home .hero-tag{font-size:.76rem;letter-spacing:.13em;color:#f2dbbd;border-color:#ffffff4a}
+app-home .banner-overlay h1{max-width:790px;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.12}
+app-home .banner-overlay p{max-width:680px;font-size:clamp(1rem,1.6vw,1.13rem);line-height:1.7;opacity:1}
+app-home .btn-primary, app-home .btn-secondary-light{font-family:"Nunito Sans",sans-serif;font-size:.96rem;min-height:48px;padding:12px 23px}
+app-home .hero-pagination{position:absolute;bottom:16px;left:clamp(24px,5vw,70px);z-index:2;display:flex;gap:9px;align-items:center}
+app-home .hero-pagination button{display:grid;place-items:center;width:35px;height:35px;background:transparent;border:1px solid transparent;border-radius:50%;cursor:pointer}
+app-home .hero-pagination button:hover, app-home .hero-pagination button:focus-visible{border-color:#ffffff9a}
+app-home .hero-pagination button:focus-visible{outline:3px solid #dbb078;outline-offset:2px}
+app-home .hero-pagination-dot{width:9px;height:9px;background:#ffffff9c;border-radius:50%;transition:width .2s,background .2s}
+app-home .hero-pagination .is-current .hero-pagination-dot{width:23px;border-radius:10px;background:#efd2a7}
+app-home .garden-intro, app-home .content-section{margin-top:80px}
+app-home .garden-content h2, app-home .section-header h2, app-home .section-header-inline h2, app-home .visit-content h2{line-height:1.25}
+app-home .garden-content p, app-home .section-description{font-size:1rem;line-height:1.75}
+app-home .experience-card{transition:box-shadow .18s,border-color .18s,transform .18s}
+app-home .experience-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(11,43,34,.09)}
+app-home .experience-card .experience-image img{transition:none}
+app-home .experience-card:hover .experience-image img{transform:none}
+app-home .experience-content p{font-size:.95rem}
+app-home .experience-content h3{font-size:1.5rem}
+app-home .card-link, app-home .text-link, app-home .btn-outline{font-size:.95rem}
+app-home a:focus-visible, app-home button:focus-visible{outline:3px solid #c18e4d;outline-offset:4px}
+app-home .visit-section{margin-top:80px;background:linear-gradient(100deg,#0b2b22,#1b4b36);box-shadow:0 15px 35px rgba(11,43,34,.11)}
+app-home .visit-content address{font-size:.96rem;line-height:1.7;color:#e8f0ea}
+app-home .btn-visit-primary, app-home .btn-visit-secondary{font-size:.95rem;min-height:47px}
+@media(max-width:920px){app-home .orientacion-grid{grid-template-columns:1fr 1fr}
+app-home .orientacion-card:last-child{grid-column:1/-1}}
+@media(max-width:640px){app-home .home-container{padding:14px 14px 60px}
+app-home .hero-banner{height:550px;border-radius:20px}
+app-home .banner-overlay{padding:26px 22px 72px;background:linear-gradient(0deg,rgba(6,29,22,.95),rgba(6,29,22,.34))}
+app-home .banner-overlay h1{font-size:clamp(2.15rem,9vw,3rem)}
+app-home .hero-pagination{left:18px;bottom:13px}
+app-home .home-orientacion{margin-top:22px;padding:25px 18px}
+app-home .orientacion-grid{grid-template-columns:1fr}
+app-home .orientacion-card:last-child{grid-column:auto}
+app-home .orientacion-card{padding:22px}
+app-home .garden-intro, app-home .content-section, app-home .visit-section{margin-top:60px}
+app-home .visit-section{padding:29px 23px}}
+@media(prefers-reduced-motion:reduce){app-home .orientacion-card, app-home .experience-card, app-home .hero-pagination-dot{transition:none}
+app-home .orientacion-card:hover, app-home .experience-card:hover{transform:none}}
+app-home .home-container{max-width:1260px;padding-top:22px}
+app-home .hero-banner{height:clamp(340px,34vw,445px);border-radius:22px;box-shadow:0 12px 32px rgba(11,43,34,.1)}
+app-home .banner-img{opacity:0;z-index:0;filter:saturate(.86) contrast(.98);animation:none;transition:opacity .8s ease;object-position:center 52%}
+app-home .banner-img--activa{opacity:1;z-index:1}
+app-home .banner-overlay{z-index:2;justify-content:flex-end;padding:clamp(25px,4vw,47px);padding-bottom:72px;background:linear-gradient(90deg,rgba(8,33,25,.88) 0%,rgba(8,33,25,.58) 54%,rgba(8,33,25,.22) 100%),linear-gradient(0deg,rgba(8,33,25,.4),transparent 70%)}
+app-home .banner-overlay h1{font-size:clamp(2.05rem,4vw,3.5rem);max-width:720px;line-height:1.13}
+app-home .banner-overlay p{font-size:clamp(.95rem,1.35vw,1.05rem);max-width:600px;line-height:1.6}
+app-home .hero-actions{margin-top:18px}
+app-home .hero-controls{position:absolute;left:clamp(24px,4vw,47px);bottom:16px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(8,31,23,.38);border:1px solid #ffffff3a;border-radius:30px;padding:3px 8px;backdrop-filter:blur(8px)}
+app-home .hero-control-arrow, app-home .hero-playback{min-height:37px;border:0;background:transparent;color:white;cursor:pointer;font-family:"Nunito Sans",sans-serif}
+app-home .hero-control-arrow{width:37px;border-radius:50%;font-size:28px;line-height:1}
+app-home .hero-playback{font-size:12px;font-weight:800;padding:0 12px;border-left:1px solid #ffffff35}
+app-home .hero-control-arrow:hover, app-home .hero-playback:hover{background:#ffffff22}
+app-home .hero-pagination{position:static;display:flex;align-items:center;gap:1px}
+app-home .hero-pagination button{width:31px;height:35px}
+app-home .hero-pagination-dot{background:#ffffffac}
+app-home .hero-pagination .is-current .hero-pagination-dot{background:#efd2a7}
+app-home .home-orientacion{margin-top:26px;background:#f7f7f1;border-color:#e6e8df;border-radius:22px}
+app-home .garden-intro{margin-top:65px;gap:clamp(28px,4vw,55px)}
+app-home .garden-image{height:340px;border-radius:20px;box-shadow:0 12px 32px rgba(11,43,34,.09)}
+app-home .garden-image img{filter:saturate(.86) contrast(.98);transition:none}
+app-home .garden-image:hover img{transform:none}
+app-home .garden-image::after{border-color:rgba(255,255,255,.3)}
+app-home .experience-image img{filter:saturate(.88) contrast(.98)}
+app-home .experience-card, app-home .orientacion-card{border-radius:18px}
+app-home .content-section{margin-top:70px}
+app-home .visit-section{margin-top:70px;border-radius:22px}
+@media(max-width:900px){app-home .hero-banner{height:400px}
+app-home .banner-overlay{background:linear-gradient(90deg,rgba(8,33,25,.85),rgba(8,33,25,.3))}
+app-home .garden-image{height:330px}}
+@media(max-width:640px){app-home .hero-banner{height:clamp(370px,85vw,445px);border-radius:19px}
+app-home .banner-overlay{padding:22px 20px 82px;background:linear-gradient(0deg,rgba(8,33,25,.92),rgba(8,33,25,.35) 95%)}
+app-home .banner-overlay h1{font-size:clamp(2rem,8vw,2.6rem)}
+app-home .banner-overlay p{font-size:.92rem;line-height:1.5}
+app-home .hero-actions{gap:8px;margin-top:14px}
+app-home .btn-primary, app-home .btn-secondary-light{min-height:44px;padding:9px 14px;font-size:.85rem}
+app-home .hero-controls{left:14px;right:auto;bottom:12px}
+app-home .hero-control-arrow{width:33px}
+app-home .hero-playback{font-size:11px;padding-inline:8px}
+app-home .home-orientacion{margin-top:20px}
+app-home .garden-intro, app-home .content-section, app-home .visit-section{margin-top:52px}
+app-home .garden-image{height:265px}}
+@media(prefers-reduced-motion:reduce){app-home .banner-img{transition:none!important}}
+/* Reglas editoriales admin-eventos migradas desde componente; limitadas a app-admin-eventos. */
+app-admin-eventos{ --primary:var(--teya-forest,#0b2b22); --primary-light:var(--teya-green,#174c3a); --accent:var(--teya-gold,#be955f); --accent-soft:#fbf6ef; --background:transparent; --text:var(--teya-ink,#25392e); --muted:var(--teya-muted,#718276); --border:var(--teya-border,#e5e9e1); min-height:auto;background:transparent; }
+app-admin-eventos .admin-header.teya-page-hero{padding:26px 28px; margin:0 0 22px; min-height:175px; align-items:center; background:linear-gradient(90deg,#0b2b22,#206247); border-radius:24px; box-shadow:0 14px 34px rgba(10,40,28,.09);}
+app-admin-eventos .admin-header.teya-page-hero h1{font:700 clamp(2rem,3.3vw,3rem)/1.12 "Playfair Display",serif; margin:8px 0 10px;color:#fff;}
+app-admin-eventos .admin-header.teya-page-hero p{font:400 14px/1.65 "Nunito Sans",sans-serif;color:#deebe5;max-width:700px}
+app-admin-eventos .admin-header.teya-page-hero .volver-link{font:800 12px/1.4 "Nunito Sans",sans-serif;color:#e2eee8;margin-bottom:16px;}
+app-admin-eventos .admin-header.teya-page-hero .eyebrow{display:block;color:#d2b184;font:800 11px/1.6 "Nunito Sans",sans-serif;letter-spacing:.16em}
+app-admin-eventos .admin-header.teya-page-hero .teya-page-hero__mark{margin-left:auto;}
+app-admin-eventos .admin-header.teya-page-hero .btn-nuevo, app-admin-eventos .admin-header.teya-page-hero .btn-agregar{font:800 13px "Nunito Sans",sans-serif;min-height:44px;min-width:150px;border-radius:12px;white-space:nowrap;text-align:center;border:1px solid #ffffff40;background:#ffffff18;color:white;}
+app-admin-eventos .admin-header.teya-page-hero :is(.btn-nuevo,.btn-agregar):hover{background:#ffffff2b;}
+app-admin-eventos :is(.stats-grid article,.editor-panel,.evento-card,.experiencia-card,.foto-card,.galeria-admin-card,.portada-panel,.galeria-vacia,.estado-panel,.galeria-bloqueada){border:1px solid #e5e9e1;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(15,52,34,.055);}
+app-admin-eventos .stats-grid{gap:14px;margin-top:0;margin-bottom:22px;grid-template-columns:repeat(4,minmax(0,1fr));}
+app-admin-eventos .stats-grid article{padding:18px 20px;min-width:0;}
+app-admin-eventos .stats-grid span{font:800 11px/1.5 "Nunito Sans",sans-serif;color:#718276;letter-spacing:.12em;text-transform:uppercase}
+app-admin-eventos .stats-grid strong{font:700 clamp(2rem,3.2vw,2.4rem)/1.2 "Playfair Display",serif;color:#0b2b22;}
+app-admin-eventos .editor-panel{padding:24px;margin:22px 0;background:white;}
+app-admin-eventos .editor-header{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+app-admin-eventos .editor-header h2, app-admin-eventos .galeria-admin-header h3{font-family:"Playfair Display",serif;color:#0b2b22;}
+app-admin-eventos :is(.evento-form,.experiencia-form){gap:17px;}
+app-admin-eventos .campo label, app-admin-eventos :is(.foto-content,.galeria-admin-content) label{font:800 13px/1.5 "Nunito Sans",sans-serif;color:#315445;}
+app-admin-eventos .campo :is(input,textarea,select), app-admin-eventos :is(.foto-content,.galeria-admin-content) input{border:1px solid #d7e0d6;border-radius:11px;background:#fff;font:600 14px/1.5 "Nunito Sans",sans-serif;color:#25392e;min-height:44px;max-width:100%;}
+app-admin-eventos :is(input,textarea,select,button,a):focus-visible{outline:3px solid #c79b61;outline-offset:3px}
+app-admin-eventos .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;}
+app-admin-eventos .filtros button{font:800 13px "Nunito Sans",sans-serif;min-height:42px;border:1px solid #d8e0d6;background:#f6f8f4;color:#53675b;border-radius:999px;padding:0 17px;}
+app-admin-eventos .filtros button.active, app-admin-eventos .filtros button:hover{background:#174c3a;color:#fff;border-color:#174c3a;}
+app-admin-eventos :is(.eventos-grid,.experiencias-grid,.galeria-grid,.galeria-admin-grid){gap:18px;}
+app-admin-eventos :is(.evento-content,.experiencia-content,.foto-content,.galeria-admin-content){font-family:"Nunito Sans",sans-serif;}
+app-admin-eventos :is(.evento-content,.experiencia-content) h2{font:700 clamp(1.4rem,2.1vw,1.7rem) "Playfair Display",serif;color:#0b2b22;}
+app-admin-eventos :is(.evento-descripcion,.experiencia-descripcion){line-height:1.6;color:#718276;}
+app-admin-eventos :is(.btn-guardar,.btn-galeria-guardar,.btn-fotos,.btn-editar){background:#174c3a;color:#fff;border:1px solid #174c3a;border-radius:11px;font:800 13px "Nunito Sans",sans-serif;min-height:42px;cursor:pointer;}
+app-admin-eventos :is(.btn-estado,.btn-cancelar,.foto-actions button,.galeria-admin-actions button){font:800 13px "Nunito Sans",sans-serif;border-radius:11px;min-height:42px;cursor:pointer;}
+app-admin-eventos :is(.mensaje-exito,.mensaje-error){border-radius:13px;line-height:1.6;font:700 13px "Nunito Sans",sans-serif;}
+app-admin-eventos .mensaje-exito{background:#eaf4ed;color:#255e3e;border:1px solid #c6dfce;padding:14px 16px;}
+app-admin-eventos .mensaje-error{background:#fff2ef;color:#963d34;border:1px solid #ecc8c0;padding:14px 16px;}
+@media(max-width:950px){app-admin-eventos .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){app-admin-eventos .admin-header.teya-page-hero{padding:23px 20px;min-height:auto;flex-direction:column;align-items:stretch;gap:16px;}
+app-admin-eventos .admin-header.teya-page-hero .btn-nuevo, app-admin-eventos .admin-header.teya-page-hero .btn-agregar{width:100%;}
+app-admin-eventos .admin-header.teya-page-hero .teya-page-hero__mark{display:none;}
+app-admin-eventos .stats-grid{gap:10px;}
+app-admin-eventos .stats-grid article{padding:16px;}}
+app-admin-eventos .eventos-admin-page{max-width:1250px;padding:32px 4px 75px;margin:0 auto;font-family:"Nunito Sans",sans-serif;color:#25392e;background:transparent;min-width:0;}
+@media(max-width:650px){app-admin-eventos .eventos-admin-page{padding:22px 0 52px;}}
+app-admin-eventos label:is(.btn-subir,.btn-agregar-galeria,.btn-subir-imagen), app-admin-eventos .campo label.btn-subir{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:max-content;max-width:100%;padding:10px 18px;border:1px solid #c6d8ca;border-radius:11px;background:#eaf2ec;color:#174c3a;font:800 13px "Nunito Sans",sans-serif;text-align:center;line-height:1.4;cursor:pointer;box-shadow:none;transform:none}
+app-admin-eventos label:is(.btn-subir,.btn-agregar-galeria,.btn-subir-imagen):hover, app-admin-eventos .campo label.btn-subir:hover{background:#dcebe0;border-color:#9dbaa4;color:#0b2b22;box-shadow:none;transform:none}
+app-admin-eventos label:is(.btn-subir,.btn-agregar-galeria,.btn-subir-imagen):focus-within{outline:3px solid #c79b61;outline-offset:3px}
+/* Reglas editoriales admin-experiencias migradas desde componente; limitadas a app-admin-experiencias. */
+app-admin-experiencias{ --primary:var(--teya-forest,#0b2b22); --primary-light:var(--teya-green,#174c3a); --accent:var(--teya-gold,#be955f); --accent-soft:#fbf6ef; --background:transparent; --text:var(--teya-ink,#25392e); --muted:var(--teya-muted,#718276); --border:var(--teya-border,#e5e9e1); min-height:auto;background:transparent; }
+app-admin-experiencias .admin-header.teya-page-hero{padding:26px 28px; margin:0 0 22px; min-height:175px; align-items:center; background:linear-gradient(90deg,#0b2b22,#206247); border-radius:24px; box-shadow:0 14px 34px rgba(10,40,28,.09);}
+app-admin-experiencias .admin-header.teya-page-hero h1{font:700 clamp(2rem,3.3vw,3rem)/1.12 "Playfair Display",serif; margin:8px 0 10px;color:#fff;}
+app-admin-experiencias .admin-header.teya-page-hero p{font:400 14px/1.65 "Nunito Sans",sans-serif;color:#deebe5;max-width:700px}
+app-admin-experiencias .admin-header.teya-page-hero .volver-link{font:800 12px/1.4 "Nunito Sans",sans-serif;color:#e2eee8;margin-bottom:16px;}
+app-admin-experiencias .admin-header.teya-page-hero .eyebrow{display:block;color:#d2b184;font:800 11px/1.6 "Nunito Sans",sans-serif;letter-spacing:.16em}
+app-admin-experiencias .admin-header.teya-page-hero .teya-page-hero__mark{margin-left:auto;}
+app-admin-experiencias .admin-header.teya-page-hero .btn-nuevo, app-admin-experiencias .admin-header.teya-page-hero .btn-agregar{font:800 13px "Nunito Sans",sans-serif;min-height:44px;min-width:150px;border-radius:12px;white-space:nowrap;text-align:center;border:1px solid #ffffff40;background:#ffffff18;color:white;}
+app-admin-experiencias .admin-header.teya-page-hero :is(.btn-nuevo,.btn-agregar):hover{background:#ffffff2b;}
+app-admin-experiencias :is(.stats-grid article,.editor-panel,.evento-card,.experiencia-card,.foto-card,.galeria-admin-card,.portada-panel,.galeria-vacia,.estado-panel,.galeria-bloqueada){border:1px solid #e5e9e1;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(15,52,34,.055);}
+app-admin-experiencias .stats-grid{gap:14px;margin-top:0;margin-bottom:22px;grid-template-columns:repeat(4,minmax(0,1fr));}
+app-admin-experiencias .stats-grid article{padding:18px 20px;min-width:0;}
+app-admin-experiencias .stats-grid span{font:800 11px/1.5 "Nunito Sans",sans-serif;color:#718276;letter-spacing:.12em;text-transform:uppercase}
+app-admin-experiencias .stats-grid strong{font:700 clamp(2rem,3.2vw,2.4rem)/1.2 "Playfair Display",serif;color:#0b2b22;}
+app-admin-experiencias .editor-panel{padding:24px;margin:22px 0;background:white;}
+app-admin-experiencias .editor-header{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+app-admin-experiencias .editor-header h2, app-admin-experiencias .galeria-admin-header h3{font-family:"Playfair Display",serif;color:#0b2b22;}
+app-admin-experiencias :is(.evento-form,.experiencia-form){gap:17px;}
+app-admin-experiencias .campo label, app-admin-experiencias :is(.foto-content,.galeria-admin-content) label{font:800 13px/1.5 "Nunito Sans",sans-serif;color:#315445;}
+app-admin-experiencias .campo :is(input,textarea,select), app-admin-experiencias :is(.foto-content,.galeria-admin-content) input{border:1px solid #d7e0d6;border-radius:11px;background:#fff;font:600 14px/1.5 "Nunito Sans",sans-serif;color:#25392e;min-height:44px;max-width:100%;}
+app-admin-experiencias :is(input,textarea,select,button,a):focus-visible{outline:3px solid #c79b61;outline-offset:3px}
+app-admin-experiencias .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;}
+app-admin-experiencias .filtros button{font:800 13px "Nunito Sans",sans-serif;min-height:42px;border:1px solid #d8e0d6;background:#f6f8f4;color:#53675b;border-radius:999px;padding:0 17px;}
+app-admin-experiencias .filtros button.active, app-admin-experiencias .filtros button:hover{background:#174c3a;color:#fff;border-color:#174c3a;}
+app-admin-experiencias :is(.eventos-grid,.experiencias-grid,.galeria-grid,.galeria-admin-grid){gap:18px;}
+app-admin-experiencias :is(.evento-content,.experiencia-content,.foto-content,.galeria-admin-content){font-family:"Nunito Sans",sans-serif;}
+app-admin-experiencias :is(.evento-content,.experiencia-content) h2{font:700 clamp(1.4rem,2.1vw,1.7rem) "Playfair Display",serif;color:#0b2b22;}
+app-admin-experiencias :is(.evento-descripcion,.experiencia-descripcion){line-height:1.6;color:#718276;}
+app-admin-experiencias :is(.btn-guardar,.btn-galeria-guardar,.btn-fotos,.btn-editar){background:#174c3a;color:#fff;border:1px solid #174c3a;border-radius:11px;font:800 13px "Nunito Sans",sans-serif;min-height:42px;cursor:pointer;}
+app-admin-experiencias :is(.btn-estado,.btn-cancelar,.foto-actions button,.galeria-admin-actions button){font:800 13px "Nunito Sans",sans-serif;border-radius:11px;min-height:42px;cursor:pointer;}
+app-admin-experiencias :is(.mensaje-exito,.mensaje-error){border-radius:13px;line-height:1.6;font:700 13px "Nunito Sans",sans-serif;}
+app-admin-experiencias .mensaje-exito{background:#eaf4ed;color:#255e3e;border:1px solid #c6dfce;padding:14px 16px;}
+app-admin-experiencias .mensaje-error{background:#fff2ef;color:#963d34;border:1px solid #ecc8c0;padding:14px 16px;}
+@media(max-width:950px){app-admin-experiencias .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){app-admin-experiencias .admin-header.teya-page-hero{padding:23px 20px;min-height:auto;flex-direction:column;align-items:stretch;gap:16px;}
+app-admin-experiencias .admin-header.teya-page-hero .btn-nuevo, app-admin-experiencias .admin-header.teya-page-hero .btn-agregar{width:100%;}
+app-admin-experiencias .admin-header.teya-page-hero .teya-page-hero__mark{display:none;}
+app-admin-experiencias .stats-grid{gap:10px;}
+app-admin-experiencias .stats-grid article{padding:16px;}}
+app-admin-experiencias .experiencias-admin-page{max-width:1250px;padding:32px 4px 75px;margin:0 auto;font-family:"Nunito Sans",sans-serif;color:#25392e;background:transparent;min-width:0;}
+@media(max-width:650px){app-admin-experiencias .experiencias-admin-page{padding:22px 0 52px;}}
+app-admin-experiencias label:is(.btn-subir,.btn-agregar-galeria,.btn-subir-imagen), app-admin-experiencias .campo label.btn-subir{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:max-content;max-width:100%;padding:10px 18px;border:1px solid #c6d8ca;border-radius:11px;background:#eaf2ec;color:#174c3a;font:800 13px "Nunito Sans",sans-serif;text-align:center;line-height:1.4;cursor:pointer;box-shadow:none;transform:none}
+app-admin-experiencias label:is(.btn-subir,.btn-agregar-galeria,.btn-subir-imagen):hover, app-admin-experiencias .campo label.btn-subir:hover{background:#dcebe0;border-color:#9dbaa4;color:#0b2b22;box-shadow:none;transform:none}
+app-admin-experiencias label:is(.btn-subir,.btn-agregar-galeria,.btn-subir-imagen):focus-within{outline:3px solid #c79b61;outline-offset:3px}
+
 /* =============================================================
    TEYA v16.7 | Adaptacion movil de todas las vistas
    Preferir reglas estructurales y locales frente a alturas o anchos

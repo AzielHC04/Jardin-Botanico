@@ -19,7 +19,7 @@ function clipAuth(): string | null {
   return 'Basic ' + btoa(`${key}:${secret}`);
 }
 function safeClipUrl(raw: string): boolean {
-  try {const url = new URL(raw); return url.protocol === 'https:' && (url.hostname === 'payclip.com' || url.hostname.endsWith('.payclip.com'));}
+  try {const url = new URL(raw); return url.protocol === 'https:' && !url.username && !url.password && (!url.port || url.port === '443') && (url.hostname === 'payclip.com' || url.hostname.endsWith('.payclip.com'));}
   catch {return false;}
 }
 Deno.serve(async (req) => {

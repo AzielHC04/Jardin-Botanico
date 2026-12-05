@@ -8,7 +8,9 @@ export class IntegracionesService {
   const {data,error}=await this.sb.client.functions.invoke('clip-crear-checkout',{body:{token_consulta:tokenConsulta}});
   if(error)throw error;
   if(typeof data?.url!=='string'||!data.url.startsWith('https://'))throw new Error(data?.error||'No se recibió la dirección segura de Clip.');
-  const u=new URL(data.url);if(!u.hostname.endsWith('.payclip.com'))throw new Error('La pasarela devolvió una dirección no admitida.');
+  const u=new URL(data.url);
+  if(u.protocol !== 'https:' || u.username || u.password || (u.port && u.port !== '443') || !(u.hostname === 'payclip.com' || u.hostname.endsWith('.payclip.com')))
+   throw new Error('La pasarela devolvió una dirección no admitida.');
   return data.url;
  }
  async consultarPagoClip(folio:string):Promise<EstadoPagoClip>{

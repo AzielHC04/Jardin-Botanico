@@ -8,7 +8,10 @@ Deno.serve(async(req)=>{
   if(!key||!secret)return reply({error:'Credenciales no configuradas'},503);
   try{
     const body=await req.json();
-    const id=body?.id || body?.payment_request_id;
+    // Clip publica dos esquemas: en el webhook detallado `id` identifica LA NOTIFICACIÓN,
+    // mientras que `payment_request_id` identifica EL COBRO. En el esquema compacto
+    // el identificador del cobro viene en `id`. Priorizar siempre el campo específico.
+    const id = body?.payment_request_id ?? body?.id;
     if(typeof id!=='string'||!/^[a-zA-Z0-9-]{16,100}$/.test(id))return reply({error:'Referencia inválida'},400);
     const sb=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const {data:p,error:lookupError}=await sb.from('pagos_clip').select('solicitud_id,monto,moneda').eq('solicitud_id',id).maybeSingle();
