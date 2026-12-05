@@ -1,0 +1,19 @@
+<div class="contenido-v4">
+  <header class="teya-page-hero"><div class="teya-page-hero__content"><span class="teya-eyebrow">CONTENIDO · RECURSOS AUDIOVISUALES</span><h2>Multimedia</h2><p>Administra los videos de eventos y experiencias. Los archivos permanecen alojados en YouTube o Vimeo y el sitio almacena únicamente sus enlaces.</p></div><div class="teya-page-hero__mark" aria-hidden="true"><span class="teya-icon teya-icon--multimedia"></span></div></header>
+  <p *ngIf="error" class="v4-notificacion v4-error" role="alert">{{error}}</p><p *ngIf="mensaje" class="v4-notificacion v4-exito" role="status">{{mensaje}}</p>
+  <section class="v4-panel teya-card"><div class="v4-panel-head"><span class="teya-eyebrow">PUBLICAR CONTENIDO</span><h3>Agregar video</h3><p>Vincula un recurso audiovisual a su evento o experiencia correspondiente.</p></div>
+    <form (ngSubmit)="guardar()" class="v4-form">
+      <label>Tipo de contenido<select [(ngModel)]="tipo" name="tipo" (change)="elementoId=''" required><option value="evento">Evento</option><option value="experiencia">Experiencia</option></select></label>
+      <label>Publicación<select [(ngModel)]="elementoId" name="elemento" required><option value="">Selecciona una publicación</option><ng-container *ngIf="tipo==='evento'"><option *ngFor="let e of eventos" [value]="e.id">{{e.titulo}}</option></ng-container><ng-container *ngIf="tipo==='experiencia'"><option *ngFor="let e of experiencias" [value]="e.id">{{e.titulo}}</option></ng-container></select></label>
+      <label>Título<input [(ngModel)]="titulo" name="titulo" required maxlength="180"></label>
+      <label>Enlace HTTPS de YouTube o Vimeo<input [(ngModel)]="url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=..." required></label>
+      <label>Orden<input type="number" [(ngModel)]="orden" name="orden"></label>
+      <label class="v4-check"><input type="checkbox" [(ngModel)]="activo" name="activo"> Publicar video</label>
+      <div class="v4-full v4-actions"><button type="submit" class="teya-btn" [disabled]="ocupado">{{ocupado?'Guardando…':'Guardar video'}}</button></div>
+    </form>
+  </section>
+  <section class="v4-panel teya-card"><div class="v4-panel-head"><span class="teya-eyebrow">BIBLIOTECA AUDIOVISUAL</span><h3>Videos registrados</h3><p>Consulta el estado de publicación de los videos agregados.</p></div>
+    <p class="v4-vacio" *ngIf="!videos.length">No hay videos registrados.</p>
+    <div class="v4-list"><article *ngFor="let v of videos" class="v4-item"><div class="v4-item-image" aria-hidden="true"><span class="teya-icon teya-icon--multimedia"></span></div><div class="v4-item-info"><strong>{{v.titulo}}</strong><small>{{v.evento_id?'Evento':'Experiencia'}}</small><span class="v4-state" [class.is-active]="v.activo">{{v.activo?'Publicado':'Oculto'}}</span><a [href]="v.url" target="_blank" rel="noopener noreferrer" class="v4-url">Abrir video ↗</a></div><div class="v4-item-actions"><button type="button" class="v4-danger" (click)="eliminar(v)">Eliminar</button></div></article></div>
+  </section>
+</div>

@@ -1,0 +1,473 @@
+<div class="home-admin-page">
+
+  <header class="admin-header teya-page-hero">
+
+    <div>
+
+      
+
+      <span class="eyebrow teya-eyebrow">CONTENIDO · PÁGINA PRINCIPAL</span>
+
+      <h1>
+        Editar inicio
+      </h1>
+
+      <p>
+        Edita los textos, botones e imagen institucional de la página principal sin modificar código.
+      </p>
+
+    </div>
+
+  
+    <div class="teya-page-hero__mark" aria-hidden="true"><span class="teya-icon teya-icon--inicio"></span></div>
+  </header>
+
+  <div
+    class="mensaje-exito"
+    *ngIf="mensajeExito"
+  >
+    {{ mensajeExito }}
+  </div>
+
+
+  <div
+    class="mensaje-error"
+    *ngIf="mensajeError"
+  >
+    {{ mensajeError }}
+  </div>
+
+
+  <div
+    class="estado-panel"
+    *ngIf="cargando"
+  >
+    Cargando contenido del Home...
+  </div>
+
+
+  <form
+    *ngIf="!cargando"
+    [formGroup]="formulario"
+    (ngSubmit)="guardar()"
+    class="home-form"
+  >
+
+    <section
+      class="panel"
+      formGroupName="hero"
+    >
+
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">HOME</span>
+          <h2>Encabezado principal</h2>
+          <p>El título, descripción, imagen y botón principal continúan administrándose desde Banners.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="campo campo-completo">
+          <label for="hero_etiqueta">Etiqueta superior *</label>
+          <input
+            id="hero_etiqueta"
+            type="text"
+            formControlName="etiqueta"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="hero_boton_secundario">Botón secundario *</label>
+          <input
+            id="hero_boton_secundario"
+            type="text"
+            formControlName="texto_boton_secundario"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="hero_ruta_secundaria">Destino del botón *</label>
+          <select
+            id="hero_ruta_secundaria"
+            formControlName="ruta_boton_secundario"
+          >
+            <option value="" disabled>Selecciona un destino</option>
+            <option
+              *ngFor="let opcion of rutasPublicas"
+              [value]="opcion.ruta"
+            >
+              {{ opcion.etiqueta }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section
+      class="panel"
+      formGroupName="introduccion"
+    >
+
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">PRESENTACIÓN</span>
+          <h2>Conoce el jardín</h2>
+          <p>Sección editorial que aparece después del banner principal.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label for="intro_etiqueta">Etiqueta *</label>
+          <input
+            id="intro_etiqueta"
+            type="text"
+            formControlName="etiqueta"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="intro_titulo">Título *</label>
+          <input
+            id="intro_titulo"
+            type="text"
+            formControlName="titulo"
+          >
+        </div>
+
+        <div class="campo campo-completo">
+          <label for="intro_texto">Texto principal *</label>
+          <textarea
+            id="intro_texto"
+            rows="4"
+            formControlName="texto"
+          ></textarea>
+        </div>
+
+        <div class="campo campo-completo">
+          <label for="intro_texto_secundario">Texto secundario</label>
+          <textarea
+            id="intro_texto_secundario"
+            rows="3"
+            formControlName="texto_secundario"
+          ></textarea>
+        </div>
+
+        <div class="campo campo-completo">
+          <label>Imagen institucional *</label>
+
+          <div
+            class="imagen-preview"
+            *ngIf="formulario.get('introduccion.imagen_url')?.value"
+          >
+            <img
+              [src]="formulario.get('introduccion.imagen_url')?.value"
+              alt="Vista previa de la sección de introducción"
+            >
+          </div>
+
+          <label class="btn-subir">
+            {{ subiendoImagen ? 'Procesando...' : 'Seleccionar imagen' }}
+            <input
+              type="file"
+              accept="image/*"
+              [disabled]="subiendoImagen"
+              (change)="seleccionarImagenIntroduccion($event)"
+            >
+          </label>
+
+          <small>
+            Máximo 5 MB. Se convierte automáticamente a WebP de 1200 × 800 px sin deformar la fotografía.
+          </small>
+        </div>
+
+        <div class="campo campo-completo">
+          <label for="intro_imagen_url">URL de imagen</label>
+          <input
+            id="intro_imagen_url"
+            type="text"
+            formControlName="imagen_url"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="intro_boton">Texto del botón *</label>
+          <input
+            id="intro_boton"
+            type="text"
+            formControlName="texto_boton"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="intro_ruta">Destino del botón *</label>
+          <select
+            id="intro_ruta"
+            formControlName="ruta_boton"
+          >
+            <option value="" disabled>Selecciona un destino</option>
+            <option
+              *ngFor="let opcion of rutasPublicas"
+              [value]="opcion.ruta"
+            >
+              {{ opcion.etiqueta }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section
+      class="panel"
+      formGroupName="experiencias"
+    >
+
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">SECCIÓN</span>
+          <h2>Experiencias destacadas</h2>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label for="exp_etiqueta">Etiqueta *</label>
+          <input
+            id="exp_etiqueta"
+            type="text"
+            formControlName="etiqueta"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="exp_titulo">Título *</label>
+          <input
+            id="exp_titulo"
+            type="text"
+            formControlName="titulo"
+          >
+        </div>
+
+        <div class="campo campo-completo">
+          <label for="exp_texto">Descripción *</label>
+          <textarea
+            id="exp_texto"
+            rows="3"
+            formControlName="texto"
+          ></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="exp_boton">Texto del botón *</label>
+          <input
+            id="exp_boton"
+            type="text"
+            formControlName="texto_boton"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="exp_ruta">Destino del botón *</label>
+          <select
+            id="exp_ruta"
+            formControlName="ruta_boton"
+          >
+            <option value="" disabled>Selecciona un destino</option>
+            <option
+              *ngFor="let opcion of rutasPublicas"
+              [value]="opcion.ruta"
+            >
+              {{ opcion.etiqueta }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section
+      class="panel"
+      formGroupName="eventos"
+    >
+
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">SECCIÓN</span>
+          <h2>Eventos destacados</h2>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label for="eventos_etiqueta">Etiqueta *</label>
+          <input
+            id="eventos_etiqueta"
+            type="text"
+            formControlName="etiqueta"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="eventos_titulo">Título *</label>
+          <input
+            id="eventos_titulo"
+            type="text"
+            formControlName="titulo"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="eventos_boton">Texto del botón *</label>
+          <input
+            id="eventos_boton"
+            type="text"
+            formControlName="texto_boton"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="eventos_ruta">Destino del botón *</label>
+          <select
+            id="eventos_ruta"
+            formControlName="ruta_boton"
+          >
+            <option value="" disabled>Selecciona un destino</option>
+            <option
+              *ngFor="let opcion of rutasPublicas"
+              [value]="opcion.ruta"
+            >
+              {{ opcion.etiqueta }}
+            </option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="eventos_etiqueta_tarjeta">Etiqueta de tarjetas *</label>
+          <input
+            id="eventos_etiqueta_tarjeta"
+            type="text"
+            formControlName="etiqueta_tarjeta"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="eventos_vacio">Mensaje sin eventos *</label>
+          <input
+            id="eventos_vacio"
+            type="text"
+            formControlName="texto_sin_eventos"
+          >
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section
+      class="panel"
+      formGroupName="visitanos"
+    >
+
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">SECCIÓN</span>
+          <h2>Visítanos</h2>
+          <p>El nombre, dirección y enlace de Google Maps se toman de Información general.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label for="visita_etiqueta">Etiqueta *</label>
+          <input
+            id="visita_etiqueta"
+            type="text"
+            formControlName="etiqueta"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="visita_titulo">Título *</label>
+          <input
+            id="visita_titulo"
+            type="text"
+            formControlName="titulo"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="visita_boton">Botón principal *</label>
+          <input
+            id="visita_boton"
+            type="text"
+            formControlName="texto_boton"
+          >
+        </div>
+
+        <div class="campo">
+          <label for="visita_boton_secundario">Botón secundario *</label>
+          <input
+            id="visita_boton_secundario"
+            type="text"
+            formControlName="texto_boton_secundario"
+          >
+        </div>
+
+        <div class="campo campo-completo">
+          <label for="visita_ruta_secundaria">Destino del botón secundario *</label>
+          <select
+            id="visita_ruta_secundaria"
+            formControlName="ruta_boton_secundario"
+          >
+            <option value="" disabled>Selecciona un destino</option>
+            <option
+              *ngFor="let opcion of rutasPublicas"
+              [value]="opcion.ruta"
+            >
+              {{ opcion.etiqueta }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <div class="save-bar">
+
+      <a
+        routerLink="/home"
+        target="_blank"
+        class="btn-secondary"
+      >
+        Ver Home
+      </a>
+
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="guardando || subiendoImagen"
+      >
+        {{ guardando ? 'Guardando...' : 'Guardar contenido del Home' }}
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

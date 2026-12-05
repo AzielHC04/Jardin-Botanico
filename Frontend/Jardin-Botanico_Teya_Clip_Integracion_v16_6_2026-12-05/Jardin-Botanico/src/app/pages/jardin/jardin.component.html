@@ -1,0 +1,59 @@
+<div class="jardin-publico">
+  <header class="jardin-hero teya-hero teya-hero--jardin">
+    <img [src]="textosPagina.imagen(bloquesPagina, 'hero', 'principal', 'assets/jardin.jpg')" alt="" class="hero-fotografia" fetchpriority="high">
+    <div class="hero-contenido">
+      <span class="etiqueta hero-etiqueta">{{txt('hero','etiqueta','NATURALEZA · CONSERVACIÓN · CONOCIMIENTO')}}</span>
+      <h1>{{txt('hero','titulo','Jardín Botánico de Teya')}}</h1>
+      <p>{{txt('hero','texto','Un espacio dedicado a conocer, apreciar y conservar la diversidad vegetal que forma parte del entorno natural de Yucatán.')}}</p>
+      <button type="button" class="hero-accion" (click)="irAColecciones()">Explorar el jardín <span aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+
+  <section class="jardin-introduccion" aria-labelledby="intro-jardin-titulo">
+    <div class="intro-foto"><img src="assets/J.jpg" alt="Vista de los jardines y sus plantas" loading="lazy"><span>UN ESPACIO PARA DESCUBRIR</span></div>
+    <div class="intro-texto">
+      <span class="etiqueta">{{txt('introduccion','etiqueta','DESCUBRE EL JARDÍN')}}</span>
+      <h2 id="intro-jardin-titulo">{{txt('introduccion','titulo','Naturaleza viva en el corazón de Teya')}}</h2>
+      <p>{{txt('introduccion','texto','El Jardín Botánico de Teya reúne espacios destinados a la conservación, divulgación y apreciación de distintas especies vegetales, integrándose al entorno histórico y cultural de la Hacienda.')}}</p>
+      <p>{{txt('introduccion','texto_secundario','A través de sus recorridos y colecciones, los visitantes pueden acercarse a la riqueza natural de la región y descubrir la importancia de su preservación.')}}</p>
+      <a routerLink="/experiencias" class="enlace-editorial">Conoce las experiencias <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="pilares" aria-labelledby="pilares-titulo">
+    <div class="pilares-cabecera"><span class="etiqueta">UN JARDÍN CON PROPÓSITO</span><h2 id="pilares-titulo">Naturaleza, educación y encuentro</h2></div>
+    <div class="pilares-lista">
+      <article class="pilar"><span class="pilar-numero">01</span><h3>Conservación</h3><p>Protección y valoración de especies vegetales dentro de un entorno dedicado al conocimiento y cuidado de la naturaleza.</p></article>
+      <article class="pilar"><span class="pilar-numero">02</span><h3>Divulgación</h3><p>Información accesible para acercar el conocimiento botánico a visitantes de diferentes edades e intereses.</p></article>
+      <article class="pilar"><span class="pilar-numero">03</span><h3>Experiencia</h3><p>Recorridos que conectan naturaleza, historia y cultura dentro de los espacios de Teya.</p></article>
+    </div>
+  </section>
+
+  <section class="colecciones" id="colecciones-jardin" tabindex="-1" aria-labelledby="colecciones-titulo">
+    <div class="seccion-cabecera">
+      <div><span class="etiqueta">{{txt('colecciones','etiqueta','COLECCIONES BOTÁNICAS')}}</span><h2 id="colecciones-titulo">{{txt('colecciones','titulo','Explora nuestros espacios')}}</h2><p>{{txt('colecciones','texto','Conoce algunas de las colecciones y áreas que forman parte del Jardín Botánico.')}}</p></div>
+      <span class="contador" *ngIf="!cargando && !errorCarga && colecciones.length">{{colecciones.length}} {{colecciones.length===1?'colección':'colecciones'}}</span>
+    </div>
+    <div class="estado-panel" *ngIf="cargando" role="status">Cargando colecciones del jardín…</div>
+    <div class="estado-panel estado-error" *ngIf="!cargando && errorCarga" role="alert"><h3>No pudimos consultar las colecciones</h3><p>Intenta actualizar la página dentro de unos momentos.</p><button type="button" (click)="reintentar()">Volver a intentar</button></div>
+    <div class="estado-panel" *ngIf="!cargando && !errorCarga && !colecciones.length"><h3>Próximamente más espacios para descubrir</h3><p>Estamos preparando la información de las colecciones botánicas. Mientras tanto, conoce las experiencias del jardín.</p><a routerLink="/experiencias">Ver experiencias <span aria-hidden="true">→</span></a></div>
+    <div class="colecciones-grid" *ngIf="!cargando && !errorCarga && colecciones.length">
+      <article class="coleccion-card" *ngFor="let coleccion of colecciones; let i=index">
+        <div class="coleccion-imagen"><img [src]="coleccion.imagen_url || 'assets/J.jpg'" [alt]="'Vista de ' + coleccion.titulo" loading="lazy"><span class="coleccion-etiqueta" *ngIf="coleccion.etiqueta">{{coleccion.etiqueta}}</span></div>
+        <div class="coleccion-informacion"><span class="numero">COLECCIÓN {{(i+1).toString().padStart(2,'0')}}</span><h3>{{coleccion.titulo}}</h3><p>{{coleccion.descripcion}}</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="fichas-seccion" *ngIf="fichas.length" aria-labelledby="fichas-titulo">
+    <div class="fichas-intro"><span class="etiqueta">{{txt('qr','etiqueta','CONOCIMIENTO EN CADA RECORRIDO')}}</span><h2 id="fichas-titulo">{{txt('qr','titulo','Descubre las especies a través de códigos QR')}}</h2><p>{{txt('qr','texto','Consulta nuestras fichas botánicas publicadas mediante códigos QR.')}}</p><a class="fichas-todas" routerLink="/flora">Explorar el catálogo de flora <span aria-hidden="true">→</span></a></div>
+    <div class="fichas-muestra">
+      <a *ngFor="let ficha of fichas | slice:0:4" [routerLink]="['/flora',ficha.slug]" class="ficha-enlace"><span class="ficha-ilustracion"><img *ngIf="ficha.imagen_url" [src]="ficha.imagen_url" [alt]="ficha.nombre_comun" loading="lazy"><span *ngIf="!ficha.imagen_url" aria-hidden="true">FL</span></span><span class="ficha-nombre"><strong>{{ficha.nombre_comun}}</strong><small>{{ficha.nombre_cientifico}}</small></span><span class="ficha-flecha" aria-hidden="true">↗</span></a>
+      <a *ngIf="fichas.length>4" routerLink="/flora" class="ficha-enlace ficha-ver-todas"><span>Ver las {{fichas.length}} especies publicadas</span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="conservacion" aria-labelledby="conservacion-titulo"><div class="conservacion-decor" aria-hidden="true">03</div><span class="etiqueta">{{txt('conservacion','etiqueta','NUESTRO COMPROMISO')}}</span><h2 id="conservacion-titulo">{{txt('conservacion','titulo','Conservar para conocer')}}</h2><p>{{txt('conservacion','texto','Cada colección representa una oportunidad para acercar al visitante a la diversidad vegetal y fomentar una relación más consciente con el entorno natural.')}}</p></section>
+
+  <aside class="jardin-cierre" aria-labelledby="jardin-cierre-titulo"><div><span class="etiqueta">{{txt('cta','etiqueta','VISITA TEYA')}}</span><h2 id="jardin-cierre-titulo">{{txt('cta','titulo','Vive el Jardín Botánico')}}</h2><p>{{txt('cta','texto','Descubre sus colecciones, recorre sus espacios y conecta con la naturaleza de Yucatán.')}}</p></div><div class="cierre-acciones"><a routerLink="/experiencias" class="accion-primaria">Ver experiencias <span aria-hidden="true">↗</span></a><a routerLink="/contacto" class="accion-secundaria">Contacto</a></div></aside>
+</div>

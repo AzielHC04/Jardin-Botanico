@@ -1,0 +1,17 @@
+<main class="portal-cliente cuenta-teya">
+ <header class="cuenta-hero"><div><span class="cuenta-eyebrow">ESPACIO PERSONAL · TEYA</span><h1>Mi cuenta</h1><p>Actualiza tus datos y consulta las reservas asociadas a tu sesión.</p></div><a routerLink="/eventos" class="cuenta-explorar">Explorar eventos <span aria-hidden="true">↗</span></a></header>
+ <div class="cuenta-accesos"><a routerLink="/home">← Volver al inicio</a><span *ngIf="correo">Sesión: {{correo}}</span></div>
+ <p class="cuenta-alerta" *ngIf="error" role="alert">{{error}}</p><p class="cuenta-mensaje" *ngIf="mensaje" role="status">{{mensaje}}</p>
+ <p *ngIf="cargando" role="status">Cargando datos de tu cuenta…</p>
+ <div class="cuenta-grid" *ngIf="!cargando">
+  <section class="cuenta-bloque"><div class="cuenta-bloque-encabezado"><span class="cuenta-eyebrow">INFORMACIÓN PERSONAL</span><h2>Mis datos</h2><p>Mantén tus datos actualizados para futuras solicitudes.</p></div>
+   <form (ngSubmit)="guardar()"><label>Nombre completo<input name="nombre" [(ngModel)]="nombre" required maxlength="120" autocomplete="name"></label><label>Teléfono <small>(opcional)</small><input name="telefono" [(ngModel)]="telefono" maxlength="25" autocomplete="tel" type="tel" placeholder="+52 999 000 0000"></label><label>Correo de acceso<input [value]="correo" type="email" readonly aria-describedby="correo-nota"></label><small id="correo-nota" class="cuenta-ayuda">El correo de inicio de sesión se administra desde la autenticación de tu cuenta.</small><button type="submit" [disabled]="ocupado || !nombre.trim()">{{ocupado?'Guardando…':'Guardar mis datos'}}</button></form>
+  </section>
+  <section class="cuenta-bloque"><div class="cuenta-bloque-encabezado"><span class="cuenta-eyebrow">ACTIVIDADES Y ACCESOS</span><h2>Mis reservas</h2><p>Consulta tus folios, estados y comprobantes.</p></div>
+   <div *ngIf="!reservas.length" class="cuenta-vacio"><strong>Tu próxima experiencia comienza aquí</strong><p>Aún no tienes reservas asociadas a esta cuenta.</p><a routerLink="/eventos">Descubrir eventos →</a></div>
+   <article *ngFor="let r of reservas" class="cuenta-reserva"><div class="cuenta-reserva-fila"><strong>{{r.folio}}</strong><span class="cuenta-estado">{{r.estado | titlecase}}</span></div><p>Registrada el {{r.created_at | date:'mediumDate':'':'es-MX'}}</p><p>Pago: <strong>{{r.estado_pago === 'no_requerido' ? 'No requerido' : (r.estado_pago | titlecase)}}</strong></p><a *ngIf="r.token_consulta" [routerLink]="['/ticket',r.token_consulta]">Consultar comprobante ↗</a></article>
+  </section>
+ </div>
+ <div class="cuenta-seguridad"><div><span class="cuenta-eyebrow">PROTECCIÓN DE ACCESO</span><h2>Seguridad</h2><p>Actualiza tu contraseña cuando lo necesites. Se solicitará tu contraseña actual.</p></div><a routerLink="/seguridad">Cambiar contraseña ↗</a></div>
+ <div class="cuenta-pie"><button type="button" (click)="salir()" class="cuenta-salir">Cerrar sesión</button></div>
+</main>

@@ -1,0 +1,65 @@
+<div class="experiencias-publicas">
+  <header class="experiencias-hero teya-hero teya-hero--experiencias">
+    <div class="hero-visual" aria-hidden="true">
+      <img [src]="textosPagina.imagen(bloquesPagina, 'hero', 'principal', experiencias[0]?.imagen_url || 'assets/J.jpg')" alt="" fetchpriority="high">
+    </div>
+    <div class="hero-contenido">
+      <span class="etiqueta">{{ txt('hero','etiqueta','VIVE TEYA') }}</span>
+      <h1>{{ txt('hero','titulo','Experiencias') }}</h1>
+      <p>{{ txt('hero','texto','Descubre distintas formas de conectar con la naturaleza, la cultura, la gastronomía y la historia de Teya.') }}</p>
+      <button type="button" class="hero-explorar" (click)="explorarCatalogo()">Explorar experiencias <span aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+
+  <section class="catalogo" id="catalogo-experiencias" tabindex="-1" aria-labelledby="catalogo-titulo">
+    <div class="catalogo-intro">
+      <div>
+        <span class="etiqueta">DESCUBRE A TU RITMO</span>
+        <h2 id="catalogo-titulo">Encuentra tu próxima experiencia</h2>
+        <p>Explora las actividades y espacios disponibles. Selecciona una experiencia para conocer todos sus detalles.</p>
+      </div>
+      <span class="catalogo-total" *ngIf="!cargando && !errorCarga">{{ experienciasFiltradas.length }} {{ experienciasFiltradas.length === 1 ? 'experiencia' : 'experiencias' }}</span>
+    </div>
+
+    <div *ngIf="!cargando && !errorCarga && experiencias.length" class="explorador" aria-label="Buscar experiencias">
+      <label for="buscar-experiencia">Buscar experiencias</label>
+      <div class="buscador"><span aria-hidden="true">⌕</span><input type="search" id="buscar-experiencia" name="busqueda" [(ngModel)]="busqueda" placeholder="Busca por nombre, actividad o tema…" autocomplete="off"></div>
+      <div class="filtros" *ngIf="categorias.length > 2" role="group" aria-label="Filtrar experiencias por categoría">
+        <button type="button" *ngFor="let categoria of categorias" [class.seleccionado]="categoriaActual === categoria" [attr.aria-pressed]="categoriaActual === categoria" (click)="categoriaActual = categoria">{{ categoria }}</button>
+      </div>
+    </div>
+
+    <div class="estado-panel" *ngIf="cargando" role="status">Cargando las experiencias del jardín…</div>
+    <div class="estado-panel estado-error" *ngIf="!cargando && errorCarga" role="alert">
+      <h3>No pudimos mostrar las experiencias</h3><p>Intenta actualizar la página dentro de unos momentos.</p>
+    </div>
+    <div class="estado-panel" *ngIf="!cargando && !errorCarga && !experiencias.length">
+      <h3>Próximamente nuevas experiencias</h3><p>Vuelve a visitarnos para descubrir las próximas actividades.</p>
+    </div>
+    <div class="estado-panel" *ngIf="!cargando && !errorCarga && experiencias.length && !experienciasFiltradas.length">
+      <h3>No encontramos coincidencias</h3><p>Prueba con otra palabra o consulta todas las categorías.</p>
+      <button type="button" class="limpiar" (click)="limpiarFiltros()">Mostrar todas</button>
+    </div>
+
+    <div class="experiencias-grid" *ngIf="!cargando && !errorCarga && experienciasFiltradas.length">
+      <article class="experiencia-tarjeta" *ngFor="let experiencia of experienciasFiltradas; let i = index">
+        <a class="experiencia-imagen" [routerLink]="['/experiencia', experiencia.id]" [attr.aria-label]="'Conocer ' + experiencia.titulo">
+          <img [src]="experiencia.imagen_url || 'assets/J.jpg'" [alt]="experiencia.titulo" loading="lazy">
+          <span class="foto-etiqueta" *ngIf="experiencia.etiqueta || experiencia.categoria">{{ experiencia.etiqueta || experiencia.categoria }}</span>
+        </a>
+        <div class="experiencia-info">
+          <span class="experiencia-indice">EXPERIENCIA {{ (i + 1).toString().padStart(2,'0') }}</span>
+          <h3><a [routerLink]="['/experiencia', experiencia.id]">{{ experiencia.titulo }}</a></h3>
+          <p class="subtitulo" *ngIf="experiencia.subtitulo">{{ experiencia.subtitulo }}</p>
+          <p class="descripcion">{{ experiencia.descripcion }}</p>
+          <a class="experiencia-enlace" [routerLink]="['/experiencia', experiencia.id]">Conocer la experiencia <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <aside class="experiencias-cierre" aria-labelledby="cierre-titulo">
+    <div><span class="etiqueta">PLANEA TU VISITA</span><h2 id="cierre-titulo">¿Necesitas información antes de venir?</h2><p>Consulta nuestros canales de contacto para resolver tus dudas y organizar tu visita al Jardín Botánico de Teya.</p></div>
+    <a routerLink="/contacto">Contactar al jardín <span aria-hidden="true">↗</span></a>
+  </aside>
+</div>

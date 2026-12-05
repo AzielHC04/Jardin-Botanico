@@ -1,0 +1,79 @@
+<main class="detalle-page">
+  <div class="estado-panel" *ngIf="cargando" role="status">Cargando experiencia…</div>
+  <div class="estado-panel estado-error" *ngIf="!cargando && errorCarga">
+    <h1>Experiencia no disponible</h1>
+    <p>No fue posible encontrar la información solicitada.</p>
+    <a routerLink="/experiencias" class="boton boton-primario">Volver a experiencias</a>
+  </div>
+
+  <ng-container *ngIf="!cargando && !errorCarga && experiencia as e">
+    <section class="detalle-hero" aria-labelledby="titulo-experiencia">
+      <img class="hero-imagen" [src]="e.imagen_url || 'assets/J.jpg'" [alt]="e.titulo" fetchpriority="high">
+      <div class="hero-degradado" aria-hidden="true"></div>
+      <div class="hero-contenido">
+        <a routerLink="/experiencias" class="hero-volver">← Todas las experiencias</a>
+        <span class="etiqueta hero-etiqueta">{{ etiquetaVisible }}</span>
+        <h1 id="titulo-experiencia">{{ e.titulo }}</h1>
+        <p *ngIf="e.subtitulo">{{ e.subtitulo }}</p>
+      </div>
+    </section>
+
+    <div class="detalle-cuerpo">
+      <section class="detalle-intro" aria-labelledby="sobre-titulo">
+        <article class="intro-texto">
+          <span class="etiqueta">DESCUBRE TEYA</span>
+          <h2 id="sobre-titulo">Sobre esta experiencia</h2>
+          <div class="linea-dorada" aria-hidden="true"></div>
+          <p class="descripcion">{{ e.descripcion }}</p>
+          <div class="metadatos" *ngIf="e.categoria || e.etiqueta">
+            <div *ngIf="e.categoria"><span>Categoría</span><strong>{{ e.categoria }}</strong></div>
+            <div *ngIf="e.etiqueta"><span>Tipo de experiencia</span><strong>{{ e.etiqueta }}</strong></div>
+          </div>
+        </article>
+        <aside class="orientacion" aria-labelledby="orientacion-titulo">
+          <span class="etiqueta">PLANEA TU VISITA</span>
+          <h2 id="orientacion-titulo">Descubre Teya a tu ritmo</h2>
+          <p>Conoce más sobre esta experiencia y solicita orientación para organizar tu visita.</p>
+          <a *ngIf="rutaRelacionada" [routerLink]="rutaRelacionada" class="boton boton-claro">{{ textoRutaRelacionada }} <span aria-hidden="true">↗</span></a>
+          <a routerLink="/contacto" class="boton boton-primario">Solicitar información <span aria-hidden="true">→</span></a>
+          <a routerLink="/experiencias" class="enlace-catalogo">Ver todas las experiencias →</a>
+        </aside>
+      </section>
+
+      <section class="galeria-publica" *ngIf="galeria.length" aria-labelledby="galeria-titulo">
+        <div class="seccion-cabecera">
+          <div><span class="etiqueta">MOMENTOS DE TEYA</span><h2 id="galeria-titulo">Explora la experiencia en imágenes</h2><p>Acércate a los espacios y actividades a través de sus fotografías.</p></div>
+          <span class="contador-galeria">{{ galeria.length }} {{ galeria.length === 1 ? 'fotografía' : 'fotografías' }}</span>
+        </div>
+        <div class="collage" [class.collage-unica]="galeria.length === 1">
+          <button *ngFor="let imagen of galeria | slice:0:6; let i=index" class="collage-item" type="button" (click)="abrirImagen(i, $event)" [attr.aria-label]="'Ampliar fotografía ' + (i + 1) + ' de ' + galeria.length + (imagen.descripcion ? ': ' + imagen.descripcion : '')">
+            <img [src]="imagen.imagen_url" [alt]="imagen.descripcion || e.titulo" loading="lazy">
+            <span *ngIf="i === 5 && cantidadImagenesOcultas > 0" class="collage-mas">+{{cantidadImagenesOcultas}}<small>Ver más fotografías</small></span>
+            <span *ngIf="imagen.descripcion && !(i === 5 && cantidadImagenesOcultas > 0)" class="collage-caption">{{ imagen.descripcion }}</span>
+          </button>
+        </div>
+        <p class="galeria-pista">Selecciona una fotografía para ampliarla y recorrer la galería.</p>
+      </section>
+
+      <section class="recursos" aria-label="Recursos y opiniones de la experiencia">
+        <app-videos-externos entidad="experiencia" [entidadId]="e.id"></app-videos-externos>
+        <app-opiniones-experiencia [experienciaId]="e.id"></app-opiniones-experiencia>
+      </section>
+      <section class="detalle-cierre" aria-labelledby="detalle-cierre-titulo">
+        <div><span class="etiqueta">CONTINÚA DESCUBRIENDO</span><h2 id="detalle-cierre-titulo">Cada visita tiene una historia</h2><p>Explora otras experiencias y descubre nuevas formas de acercarte al Jardín Botánico de Teya.</p></div>
+        <a routerLink="/experiencias" class="boton boton-claro">Explorar experiencias →</a>
+      </section>
+    </div>
+  </ng-container>
+</main>
+
+<div class="visor" *ngIf="imagenSeleccionada && experiencia as e" role="dialog" aria-modal="true" aria-label="Galería de fotografías" (click)="cerrarImagen()">
+  <button #botonCerrarVisor type="button" class="visor-cerrar" aria-label="Cerrar galería" (click)="cerrarImagen(); $event.stopPropagation()">×</button>
+  <div class="visor-contador" aria-live="polite">{{ imagenSeleccionadaIndex + 1 }} / {{ galeria.length }}</div>
+  <button type="button" class="visor-flecha visor-anterior" aria-label="Fotografía anterior" (click)="imagenAnterior($event)">‹</button>
+  <figure class="visor-contenido" (click)="$event.stopPropagation()">
+    <img [src]="imagenSeleccionada.imagen_url" [alt]="imagenSeleccionada.descripcion || e.titulo">
+    <figcaption *ngIf="imagenSeleccionada.descripcion">{{ imagenSeleccionada.descripcion }}</figcaption>
+  </figure>
+  <button type="button" class="visor-flecha visor-siguiente" aria-label="Fotografía siguiente" (click)="imagenSiguiente($event)">›</button>
+</div>

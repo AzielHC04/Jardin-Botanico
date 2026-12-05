@@ -1,0 +1,30 @@
+:host{display:block;background:#fcfbf7;color:#173a2b;font-family:'Nunito Sans',sans-serif}
+*{box-sizing:border-box}
+.eventos-page{max-width:1350px;margin:0 auto;padding:26px clamp(14px,2.2vw,30px) 90px}
+.eventos-hero{position:relative;min-height:390px;border-radius:25px;overflow:hidden;background:#0b2b22;display:flex;align-items:end;box-shadow:0 12px 32px #0b2b2216}
+.hero-foto,.hero-capa{position:absolute;inset:0;width:100%;height:100%}.hero-foto{object-fit:cover;object-position:center}.hero-capa{background:linear-gradient(90deg,rgba(6,36,26,.92),rgba(7,41,30,.68) 56%,rgba(6,36,26,.18)),linear-gradient(0deg,rgba(5,31,22,.55),transparent 80%)}
+.hero-interior{position:relative;max-width:770px;padding:40px clamp(23px,5vw,64px) 38px}.etiqueta{font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#b78e5b}
+.eventos-hero .etiqueta{display:inline-flex;padding:8px 13px;background:#ffffff16;border:1px solid #ffffff38;border-radius:50px;color:#ebd3b5}
+.eventos-hero h1{font:700 clamp(2.6rem,5vw,4.5rem)/1.1 'Playfair Display',serif;letter-spacing:-.02em;color:white;margin:16px 0 14px}
+.eventos-hero p{font-size:16px;line-height:1.7;color:#edf4ef;max-width:620px;margin:0 0 24px}
+.hero-accion{display:inline-flex;align-items:center;gap:20px;min-height:48px;background:#fff;color:#0b2b22;border:1px solid #fff;border-radius:12px;padding:11px 22px;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.hero-accion:hover{background:#f6efe4;transform:translateY(-2px)}
+.agenda,.especiales{padding-top:68px;scroll-margin-top:32px;outline-offset:6px}.seccion-intro{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:26px}
+.seccion-intro>div{max-width:770px}.seccion-intro h2{font:700 clamp(2rem,3.5vw,2.85rem)/1.16 'Playfair Display',serif;color:#0b2b22;margin:9px 0 12px}
+.seccion-intro p{font-size:15px;line-height:1.7;color:#64786c;margin:0}.recuento{font-size:13px;font-weight:800;color:#617a6b;white-space:nowrap;padding-bottom:4px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;padding:13px;margin-bottom:26px;border-radius:17px;border:1px solid #e3e9df;background:#f5f7f2}
+.filtros button{display:inline-flex;align-items:center;gap:11px;min-height:44px;border:1px solid #dce4db;border-radius:11px;background:white;padding:9px 16px;color:#365847;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filtros button span{display:grid;place-items:center;min-width:25px;min-height:24px;border-radius:7px;background:#f0f4ef;color:#597466;font-size:12px}
+.filtros button.activo{background:#124b38;border-color:#124b38;color:white}.filtros button.activo span{background:#e9d8ba;color:#184531}
+.agenda-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.agenda-grid app-evento-card{min-width:0}
+.estado-panel{border:1px solid #e5e9e2;border-radius:18px;padding:44px 25px;background:#fff;text-align:center;color:#677a6f;line-height:1.65;font-size:15px}
+.estado-panel h3{font:700 24px 'Playfair Display',serif;color:#0b2b22;margin:0 0 8px}.estado-panel p{margin:0}.estado-panel button{margin-top:20px;border:0;background:#124b38;color:#fff;border-radius:10px;min-height:44px;padding:10px 18px;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer}.estado-error{background:#fff8f4;border-color:#ead3c8}
+.especiales{margin-top:68px;border-top:1px solid #e1e7df}
+.especiales-intro{margin-bottom:27px}
+.eventos-cierre{margin-top:80px;border-radius:24px;padding:34px clamp(24px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(105deg,#0b2b22,#20523d);color:white}
+.eventos-cierre .etiqueta{color:#d6af7d}.eventos-cierre h2{font:700 clamp(1.7rem,3vw,2.2rem) 'Playfair Display',serif;margin:8px 0}.eventos-cierre p{font-size:14px;line-height:1.6;color:#dae9df;max-width:650px;margin:0}.eventos-cierre a{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;padding:12px 19px;background:white;border-radius:11px;color:#0b2b22;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+:host :is(a,button):focus-visible{outline:3px solid #bb955f;outline-offset:4px}
+@media(max-width:1040px){.agenda-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.eventos-page{padding:14px 12px 58px}.eventos-hero{min-height:355px;border-radius:20px}.hero-interior{padding:30px 22px}.eventos-hero p{font-size:14px}.agenda,.especiales{padding-top:48px}.seccion-intro{align-items:start;flex-direction:column;gap:8px}.recuento{padding:0}.filtros{padding:10px;gap:8px}.filtros button{flex:1;justify-content:center;padding-inline:10px}.agenda-grid{grid-template-columns:1fr;gap:16px}.especiales{margin-top:48px}.eventos-cierre{margin-top:56px;align-items:stretch;flex-direction:column;padding:27px 23px}.eventos-cierre a{width:100%}}
+@media(prefers-reduced-motion:reduce){.hero-accion,.filtros button{transition:none}.hero-accion:hover{transform:none}}

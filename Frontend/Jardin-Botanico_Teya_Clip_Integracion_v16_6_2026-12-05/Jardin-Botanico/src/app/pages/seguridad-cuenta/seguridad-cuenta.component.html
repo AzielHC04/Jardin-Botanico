@@ -1,0 +1,14 @@
+<section class="seguridad-teya">
+ <div class="seguridad-hero"><span class="seguridad-kicker">ACCESO Y PROTECCIÓN</span><h2>Seguridad de tu cuenta</h2><p>Cambia tu contraseña sin abandonar tu sesión. Este cambio también se aplica al acceso administrativo cuando corresponda.</p></div>
+ <div class="seguridad-cuerpo"><a [routerLink]="esAdmin ? '/admin' : '/mi-cuenta'" class="seguridad-regreso">← {{esAdmin ? 'Volver al panel' : 'Volver a Mi cuenta'}}</a>
+  <form (ngSubmit)="guardar()" #formSeguridad="ngForm" class="seguridad-form">
+   <h3>Cambiar contraseña</h3><p>Por seguridad, confirma tu contraseña actual antes de establecer una nueva.</p>
+   <label for="clave-actual">Contraseña actual</label><div class="seguridad-clave"><input id="clave-actual" name="actual" [(ngModel)]="actual" [type]="verActual?'text':'password'" autocomplete="current-password" required><button type="button" (click)="verActual=!verActual" [attr.aria-label]="verActual?'Ocultar contraseña actual':'Mostrar contraseña actual'">{{verActual?'Ocultar':'Mostrar'}}</button></div>
+   <label for="clave-nueva">Nueva contraseña</label><div class="seguridad-clave"><input id="clave-nueva" name="nueva" [(ngModel)]="nueva" [type]="verNueva?'text':'password'" autocomplete="new-password" minlength="8" required><button type="button" (click)="verNueva=!verNueva" [attr.aria-label]="verNueva?'Ocultar contraseña nueva':'Mostrar contraseña nueva'">{{verNueva?'Ocultar':'Mostrar'}}</button></div>
+   <small>Usa al menos 8 caracteres y evita reutilizar la contraseña anterior.</small>
+   <label for="clave-confirmar">Confirmar nueva contraseña</label><input id="clave-confirmar" name="confirmacion" [(ngModel)]="confirmacion" type="password" autocomplete="new-password" required>
+   <p *ngIf="error" class="seguridad-error" role="alert">{{error}}</p><p *ngIf="mensaje" class="seguridad-ok" role="status">{{mensaje}}</p>
+   <button type="submit" class="seguridad-guardar" [disabled]="ocupado || !valido">{{ocupado?'Actualizando…':'Actualizar contraseña'}}</button>
+  </form>
+ </div>
+</section>

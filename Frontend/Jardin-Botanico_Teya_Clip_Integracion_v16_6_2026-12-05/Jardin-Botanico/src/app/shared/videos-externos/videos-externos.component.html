@@ -1,0 +1,1 @@
+<section class="videos-externos" *ngIf="videos.length"><h2>Videos y recorridos</h2><div class="video-lista"><a *ngFor="let v of videos" [href]="v.url" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> {{v.titulo}} <small>Ver video</small></a></div></section>

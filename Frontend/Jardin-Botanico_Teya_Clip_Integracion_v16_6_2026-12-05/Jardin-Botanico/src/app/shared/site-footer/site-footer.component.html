@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="footer-container">
+    <section class="footer-identidad" aria-label="Sobre el jardín">
+      <span class="footer-etiqueta">NATURALEZA · CULTURA · CONOCIMIENTO</span>
+      <h2>{{cfg?.nombre || 'Jardín Botánico de Teya'}}</h2>
+      <p>{{cfg?.descripcion || 'Conoce la riqueza natural y cultural del Jardín Botánico de Teya.'}}</p>
+      <a class="footer-cta" routerLink="/jardin">Conoce nuestro jardín <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <nav class="footer-enlaces" aria-label="Enlaces del pie de página">
+      <h3>Explorar</h3>
+      <div class="footer-enlaces-grid">
+        <a routerLink="/home">Inicio</a>
+        <a routerLink="/eventos">Eventos</a>
+        <a routerLink="/experiencias">Experiencias</a>
+        <a routerLink="/jardin">Jardín</a>
+        <a routerLink="/flora">Fichas botánicas</a>
+        <a routerLink="/visitas-escolares">Visitas escolares</a>
+        <a routerLink="/contacto">Contacto</a>
+      </div>
+    </nav>
+
+    <section class="footer-visita" aria-label="Información para visitantes">
+      <h3>Planea tu visita</h3>
+      <p *ngIf="cfg?.direccion" class="footer-dato"><span class="footer-dato-icono" aria-hidden="true">⌖</span><span>{{cfg?.direccion}}</span></p>
+      <p *ngIf="!cfg?.direccion" class="footer-dato"><span class="footer-dato-icono" aria-hidden="true">⌖</span><span>Hacienda Teya, Yucatán</span></p>
+      <p *ngIf="cfg?.horarios_atencion" class="footer-dato"><span class="footer-dato-icono" aria-hidden="true">◷</span><span>{{cfg?.horarios_atencion}}</span></p>
+      <a *ngIf="cfg?.email" class="footer-dato" [href]="'mailto:'+cfg?.email"><span class="footer-dato-icono" aria-hidden="true">&#64;</span><span>{{cfg?.email}}</span></a>
+      <a *ngIf="cfg?.telefono" class="footer-dato" [href]="'tel:'+cfg?.telefono"><span class="footer-dato-icono" aria-hidden="true">☎</span><span>{{cfg?.telefono}}</span></a>
+      <a *ngIf="mapa" class="footer-ubicacion" [href]="mapa" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+  <nav class="footer-legal" aria-label="Información legal"><a routerLink="/legal/terminos">Términos y condiciones</a><a routerLink="/legal/privacidad">Aviso de privacidad</a><a routerLink="/legal/cookies">Uso de cookies</a><a routerLink="/legal/cancelaciones">Cancelaciones y reembolsos</a></nav>
+  <div class="footer-inferior"><span>© {{ano}} {{cfg?.nombre || 'Jardín Botánico de Teya'}}</span><span>Yucatán, México · Naturaleza y patrimonio</span></div>
+</footer>

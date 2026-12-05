@@ -1,0 +1,74 @@
+<div class="eventos-page">
+  <header class="eventos-hero teya-hero teya-hero--eventos">
+    <img class="hero-foto" [src]="textosPagina.imagen(bloquesPagina, 'hero', 'principal', eventos[0]?.imagen || eventosEspeciales[0]?.imagen || 'assets/J.jpg')" alt="" fetchpriority="high">
+    <div class="hero-capa" aria-hidden="true"></div>
+    <div class="hero-interior">
+      <span class="etiqueta">{{ txt('hero','etiqueta','AGENDA TEYA') }}</span>
+      <h1>{{ txt('hero','titulo','Eventos & experiencias') }}</h1>
+      <p>{{ txt('hero','texto','Descubre actividades, encuentros y momentos especiales para vivir Teya de distintas formas.') }}</p>
+      <button type="button" class="hero-accion" (click)="explorarAgenda()">Explorar la agenda <span aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+
+  <section class="agenda" id="agenda-eventos" tabindex="-1" aria-labelledby="agenda-titulo">
+    <div class="seccion-intro">
+      <div>
+        <span class="etiqueta">{{ txt('regulares','etiqueta','AGENDA') }}</span>
+        <h2 id="agenda-titulo">{{ txt('regulares','titulo','Próximos eventos') }}</h2>
+        <p>{{ txt('regulares','texto','Consulta las actividades disponibles y encuentra la experiencia que deseas vivir.') }}</p>
+      </div>
+      <span class="recuento" *ngIf="!cargando && !errorCarga">{{ eventosFiltrados.length }} {{ eventosFiltrados.length === 1 ? 'evento' : 'eventos' }}</span>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtrar eventos por fecha" *ngIf="!cargando && !errorCarga">
+      <button type="button" [class.activo]="filtroActual === 'hoy'" [attr.aria-pressed]="filtroActual === 'hoy'" (click)="cambiarFiltro('hoy')">Hoy <span>{{ cantidadFiltro('hoy') }}</span></button>
+      <button type="button" [class.activo]="filtroActual === 'proximos'" [attr.aria-pressed]="filtroActual === 'proximos'" (click)="cambiarFiltro('proximos')">Próximos <span>{{ cantidadFiltro('proximos') }}</span></button>
+      <button type="button" [class.activo]="filtroActual === 'pasados'" [attr.aria-pressed]="filtroActual === 'pasados'" (click)="cambiarFiltro('pasados')">Pasados <span>{{ cantidadFiltro('pasados') }}</span></button>
+    </div>
+
+    <div class="estado-panel" *ngIf="cargando" role="status">Consultando la agenda del jardín…</div>
+    <div class="estado-panel estado-error" *ngIf="!cargando && errorCarga" role="alert">
+      <h3>No pudimos mostrar los eventos</h3>
+      <p>La agenda no está disponible en este momento. Intenta nuevamente.</p>
+      <button type="button" (click)="reintentarCarga()">Volver a intentar</button>
+    </div>
+    <div class="estado-panel" *ngIf="!cargando && !errorCarga && !eventosFiltrados.length">
+      <h3>{{ filtroActual === 'hoy' ? 'No hay eventos programados para hoy' : filtroActual === 'pasados' ? 'No hay eventos anteriores disponibles' : 'Próximamente nuevos eventos' }}</h3>
+      <p>Puedes consultar las otras fechas o explorar las experiencias especiales disponibles.</p>
+    </div>
+
+    <div class="agenda-grid" *ngIf="!cargando && !errorCarga && eventosFiltrados.length">
+      <app-evento-card *ngFor="let evento of eventosFiltrados; let i = index; trackBy: porId" [evento]="{
+        id:evento.id, titulo:evento.titulo, descripcion:evento.descripcion, fecha:evento.fecha,
+        horario:evento.horario, precio:evento.precio, imagen:evento.imagen, etiqueta:evento.etiqueta,
+        cupoTotal:evento.cupoTotal, variante:'regular', textoBoton:'Ver información y reservar'
+      }"></app-evento-card>
+    </div>
+  </section>
+
+  <section class="especiales" *ngIf="!cargando && !errorCarga && eventosEspeciales.length" aria-labelledby="especiales-titulo">
+    <div class="seccion-intro especiales-intro">
+      <div>
+        <span class="etiqueta">{{ txt('especiales','etiqueta','EXPERIENCIAS ESPECIALES') }}</span>
+        <h2 id="especiales-titulo">{{ txt('especiales','titulo','Galas & Noches Especiales') }}</h2>
+        <p>{{ txt('especiales','texto','Experiencias especiales que combinan cultura, gastronomía, música y los espacios de Teya.') }}</p>
+      </div>
+    </div>
+    <div class="agenda-grid">
+      <app-evento-card *ngFor="let evento of eventosEspeciales; trackBy: porId" [evento]="{
+        id:evento.id, titulo:evento.titulo, descripcion:evento.descripcion, fecha:evento.fecha,
+        horario:evento.horario, precio:evento.precio, imagen:evento.imagen, etiqueta:evento.etiqueta,
+        cupoTotal:evento.cupoTotal, variante:'especial', textoBoton:'Ver información'
+      }"></app-evento-card>
+    </div>
+  </section>
+
+  <aside class="eventos-cierre" aria-labelledby="cierre-titulo">
+    <div>
+      <span class="etiqueta">PLANEA TU VISITA</span>
+      <h2 id="cierre-titulo">¿Tienes dudas antes de asistir?</h2>
+      <p>Consulta nuestros canales de contacto para organizar tu visita y conocer más sobre las actividades del jardín.</p>
+    </div>
+    <a routerLink="/contacto">Contactar al jardín <span aria-hidden="true">↗</span></a>
+  </aside>
+</div>

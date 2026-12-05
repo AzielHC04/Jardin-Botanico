@@ -1,0 +1,43 @@
+<div class="qr-admin">
+  <section class="teya-page-hero teya-page-hero--compact qr-hero">
+    <div class="teya-page-hero__content">
+      
+      <span class="teya-eyebrow">CONTROL DE ACCESO</span>
+      <h2>Validación de entradas</h2>
+      <p>Verifica los accesos de tus visitantes mediante un código QR o una captura manual. Cada código admite una sola validación.</p>
+    </div>
+    <div class="teya-page-hero__action">
+      <div class="teya-page-hero__mark" aria-hidden="true"><span class="teya-icon teya-icon--qr"></span></div>
+    </div>
+  </section>
+
+  <div class="qr-grid">
+    <section class="qr-principal teya-card" aria-label="Validar código QR">
+      <div class="seccion-titulo"><div class="icono-camara" aria-hidden="true"><span class="teya-icon teya-icon--qr"></span></div><div><span class="teya-eyebrow">VERIFICACIÓN SEGURA</span><h3>Escanear entrada</h3></div></div>
+      <div class="camara-vista" [class.camara-encendida]="camaraActiva">
+        <video #videoCamara [hidden]="!camaraActiva" playsinline autoplay muted aria-label="Vista previa de la cámara para leer códigos QR"></video>
+        <div class="camara-inactiva" *ngIf="!camaraActiva"><span class="marco-scan" aria-hidden="true"><span class="teya-icon teya-icon--qr"></span></span><strong>Cámara lista para escanear</strong><small>Activa la cámara para enfocar el código del visitante.</small></div>
+      </div>
+      <button type="button" class="teya-btn qr-camara-boton" (click)="camaraActiva?detenerCamara():iniciarCamara()" [disabled]="ocupado">{{camaraActiva?'Detener cámara':'Activar cámara'}}</button>
+      <div class="separador"><span>O introduce el código</span></div>
+      <form (ngSubmit)="validar()">
+        <label for="codigo-qr">Token de acceso</label>
+        <input id="codigo-qr" class="teya-input" [(ngModel)]="codigo" name="codigo" maxlength="48" minlength="48" required autocomplete="off" spellcheck="false" placeholder="Código de 48 caracteres">
+        <p class="ayuda">Puedes pegar el token o utilizar un lector QR externo conectado al dispositivo.</p>
+        <button type="submit" class="teya-btn qr-validar-boton" [disabled]="ocupado || !codigo.trim()">{{ocupado?'Validando acceso…':'Validar acceso'}}</button>
+      </form>
+      <p *ngIf="error" class="qr-alerta qr-error" role="alert">{{error}}</p>
+      <article *ngIf="respuesta as r" class="qr-resultado" [class.denegado]="!r.valido" role="status" aria-live="polite">
+        <div class="resultado-icono" aria-hidden="true">{{r.valido?'✓':'!'}}</div>
+        <div><span class="teya-eyebrow">RESULTADO DE VALIDACIÓN</span><h3>{{r.valido?'Acceso autorizado':'Acceso denegado'}}</h3>
+          <p *ngIf="r.valido">{{r.folio}} · {{r.nombre}} · {{r.personas}} persona(s) · {{r.evento}}</p>
+          <p *ngIf="!r.valido">{{r.motivo}}</p>
+        </div>
+      </article>
+    </section>
+    <aside class="qr-lateral">
+      <section class="teya-card qr-guia"><span class="teya-eyebrow">CÓMO FUNCIONA</span><h3>Control de entradas</h3><ol><li><strong>Presenta el QR</strong><small>Solicita al visitante mostrar su entrada.</small></li><li><strong>Escanea o captura</strong><small>Usa la cámara o introduce el token.</small></li><li><strong>Comprueba el acceso</strong><small>Confirma el resultado antes de permitir la entrada.</small></li></ol></section>
+      <section class="qr-nota"><strong>Información importante</strong><p>Un código ya utilizado o inválido no autorizará una nueva entrada. La autorización depende de la respuesta del sistema, no únicamente de la lectura del QR.</p></section>
+    </aside>
+  </div>
+</div>

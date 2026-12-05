@@ -1,0 +1,132 @@
+<main class="escolares-page">
+  <header class="escolares-hero teya-hero teya-hero--visitas-escolares">
+    <div class="hero-foto" aria-hidden="true"><img [src]="imagenHero()" alt="" fetchpriority="high"></div>
+    <div class="hero-copy">
+      <span class="eyebrow">{{texto('hero','principal','etiqueta')}}</span>
+      <h1>{{texto('hero','principal','titulo')}}</h1>
+      <p>{{texto('hero','principal','texto')}}</p>
+      <div class="hero-acciones">
+        <button type="button" class="boton boton-primario" (click)="irA('paquetes')">Conocer los paquetes <span aria-hidden="true">↓</span></button>
+        <button type="button" class="boton boton-claro" (click)="irA('solicitud')">Solicitar una visita <span aria-hidden="true">↓</span></button>
+      </div>
+    </div>
+  </header>
+
+  <p *ngIf="aviso" class="aviso" role="status">{{aviso}}</p>
+
+  <section class="presentacion" aria-labelledby="intro-titulo">
+    <div><span class="eyebrow">APRENDIZAJE EN CONTACTO CON LA NATURALEZA</span><h2 id="intro-titulo">Una experiencia educativa para descubrir Teya</h2></div>
+    <p>{{texto('hero','principal','texto_secundario')}}</p>
+  </section>
+
+  <section class="seccion areas-seccion" id="espacios" aria-labelledby="titulo-espacios">
+    <div class="seccion-intro">
+      <span class="eyebrow">{{texto('areas','introduccion','etiqueta')}}</span>
+      <h2 id="titulo-espacios">{{texto('areas','introduccion','titulo')}}</h2>
+      <p>{{texto('areas','introduccion','texto')}}</p>
+      <p class="nota-lectura">Selecciona un espacio para conocer sus características y lo que aprenderán los estudiantes.</p>
+    </div>
+    <div class="areas-grid">
+      <details class="area-card" *ngFor="let area of areas; let i = index">
+        <summary>
+          <span class="card-numero">{{(i+1).toString().padStart(2,'0')}}</span>
+          <span class="area-titulo">{{texto('areas',area,'titulo')}}</span>
+          <span class="desplegar" aria-hidden="true"></span>
+        </summary>
+        <div class="area-detalle">
+          <p>{{texto('areas',area,'texto')}}</p>
+          <p *ngIf="texto('areas',area,'texto_secundario')">{{texto('areas',area,'texto_secundario')}}</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section #destinoPaquetes tabindex="-1" class="seccion paquetes-seccion" id="paquetes" aria-labelledby="titulo-paquetes">
+    <div class="seccion-intro">
+      <span class="eyebrow">{{texto('paquetes','encabezado','etiqueta')}}</span>
+      <h2 id="titulo-paquetes">{{texto('paquetes','encabezado','titulo')}}</h2>
+      <p class="horario">{{texto('paquetes','encabezado','texto')}}</p>
+      <p class="nota-lectura">Consulta los precios y despliega el contenido del paquete que te interese.</p>
+    </div>
+    <div class="paquetes-grid">
+      <article class="paquete" *ngFor="let clave of paquetes; let i = index">
+        <span class="paquete-etiqueta">{{texto('paquetes',clave,'etiqueta')}}</span>
+        <h3>{{texto('paquetes',clave,'titulo')}}</h3>
+        <div class="precio">{{precio(clave)}} <small>MXN por alumno</small></div>
+        <p class="para-quien">{{texto('paquetes',clave,'texto_secundario')}}</p>
+        <details class="incluye-acordeon">
+          <summary>Qué incluye este paquete <span class="desplegar" aria-hidden="true"></span></summary>
+          <ul><li *ngFor="let punto of lineas('paquetes',clave)">{{punto}}</li></ul>
+        </details>
+        <button type="button" class="boton boton-paquete" (click)="irA('solicitud')">Solicitar información <span aria-hidden="true">→</span></button>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion beneficios" aria-labelledby="titulo-beneficios">
+    <div class="beneficios-cabecera"><span class="eyebrow">{{texto('beneficios','principal','etiqueta')}}</span><h2 id="titulo-beneficios">{{texto('beneficios','principal','titulo')}}</h2><p>Conoce las ventajas disponibles para las instituciones educativas.</p></div>
+    <details class="beneficios-desplegable">
+      <summary>Ver los beneficios para escuelas <span class="desplegar" aria-hidden="true"></span></summary>
+      <ul class="beneficios-lista"><li *ngFor="let beneficio of lineas('beneficios','principal')">{{beneficio}}</li></ul>
+    </details>
+  </section>
+
+  <section class="seccion condiciones" id="condiciones" aria-labelledby="titulo-condiciones">
+    <div class="seccion-intro">
+      <span class="eyebrow">ANTES DE TU VISITA</span>
+      <h2 id="titulo-condiciones">Condiciones generales</h2>
+      <p>Información importante para organizar y confirmar una visita escolar. Abre únicamente los apartados que necesites consultar.</p>
+    </div>
+    <div class="condiciones-lista">
+      <details *ngFor="let clave of condiciones; let i=index">
+        <summary><span class="indice">{{(i+1).toString().padStart(2,'0')}}</span><strong>{{texto('condiciones',clave,'titulo')}}</strong><span class="desplegar" aria-hidden="true"></span></summary>
+        <p>{{texto('condiciones',clave,'texto')}}</p>
+      </details>
+    </div>
+    <p class="nota-condiciones">La disponibilidad, los plazos de solicitud, las condiciones del anticipo y las responsabilidades de cada institución se establecen en los apartados anteriores. Las visitas requieren confirmación expresa de la administración.</p>
+  </section>
+
+  <section #destinoSolicitud tabindex="-1" class="solicitud" id="solicitud" aria-labelledby="titulo-solicitud">
+    <div class="solicitud-interior">
+      <span class="eyebrow">SOLICITUDES INSTITUCIONALES</span>
+      <h2 id="titulo-solicitud">Organiza una visita escolar</h2>
+      <p>Descarga el formato oficial, complétalo y adjúntalo firmado. El documento es el requisito principal para que nuestro equipo pueda revisar la solicitud.</p>
+      <p class="aclaracion">Enviar una solicitud no confirma la visita, no bloquea fechas ni genera ningún cargo.</p>
+      <div class="formato-institucional" aria-labelledby="titulo-formato-escolar">
+        <div class="formato-institucional-info">
+          <span class="formato-etiqueta">DOCUMENTACIÓN ESCOLAR</span>
+          <h3 id="titulo-formato-escolar">Descarga el formato de visita escolar</h3>
+          <p>Este formato es obligatorio. Incluye los datos de la escuela, logística y firma de responsabilidad. Descárgalo, llénalo y adjúntalo para enviar tu solicitud.</p>
+        </div>
+        <a class="boton boton-formato" href="/docs/visitas-escolares/requerimientos-visitas-escolares.docx" download="Requerimientos_Visita_Escolar_Teya.docx" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Descargar formato (.docx) <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="solicitud-form-panel">
+        <div *ngIf="!sesionIniciada" class="mensaje-sesion" role="status">
+          Para enviar una solicitud y proteger los documentos de tu institución, inicia sesión con tu cuenta Teya.
+          <a routerLink="/cuenta" class="boton boton-primario">Iniciar sesión</a>
+        </div>
+        <form *ngIf="sesionIniciada && !resultadoFolio" (ngSubmit)="enviarSolicitud()" #solForm="ngForm" class="form-escolar">
+          <div class="campos-escolares">
+            <label class="campo-ancho">Nombre de la institución <input name="institucion" [(ngModel)]="solicitud.institucion" required maxlength="160" autocomplete="organization" placeholder="Nombre de la escuela o institución"></label>
+            <label>Correo para seguimiento <input name="email" [(ngModel)]="solicitud.email" required type="email" maxlength="160" autocomplete="email" placeholder="correo@institucion.edu.mx"></label>
+            <label>Fecha preferida (opcional) <input name="fecha" [(ngModel)]="solicitud.fecha_preferida" type="date"></label>
+            <label class="campo-ancho">Paquete de interés <select name="paquete" [(ngModel)]="solicitud.paquete" required><option value="">Seleccionar paquete</option><option *ngFor="let clave of paquetes" [value]="clave">{{texto('paquetes',clave,'titulo')}}</option></select></label>
+          </div>
+          <div class="adjunto-escolar">
+            <label for="archivo-escolar">Formato de requerimientos completado y firmado <strong class="requerido">(obligatorio)</strong></label>
+            <p class="ayuda-adjunto">Adjunta el formato oficial con los datos generales, la logística y la firma de responsabilidad. PDF o DOCX, máximo 5 MB.</p>
+            <input id="archivo-escolar" type="file" required accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" (change)="seleccionarArchivo($event)" [disabled]="enviando">
+            <span *ngIf="archivo" class="archivo-confirmado">Documento seleccionado: {{archivo.name}}</span>
+          </div>
+          <p *ngIf="errorSolicitud" class="solicitud-error" role="alert">{{errorSolicitud}}</p>
+          <button class="boton boton-primario" type="submit" [disabled]="enviando || solForm.invalid || !archivo">{{enviando?'Enviando solicitud…':'Enviar solicitud'}}</button>
+        </form>
+        <div *ngIf="resultadoFolio" class="solicitud-exito" role="status" aria-live="polite">
+          <h3>Solicitud recibida</h3>
+          <p>Tu folio es <strong>{{resultadoFolio}}</strong>. Guárdalo como referencia. Nuestro equipo revisará el documento adjunto; recibir la solicitud no equivale a una reserva confirmada.</p>
+          <button class="boton boton-primario" (click)="resultadoFolio=''" type="button">Crear otra solicitud</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

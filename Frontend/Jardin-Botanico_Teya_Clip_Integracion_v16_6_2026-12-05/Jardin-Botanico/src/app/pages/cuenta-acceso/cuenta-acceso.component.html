@@ -1,0 +1,43 @@
+<main class="portal-cliente acceso-unificado">
+  <section class="acceso-presentacion">
+    <a routerLink="/home" class="marca-regreso">← Regresar al sitio</a>
+    <div class="presentacion-contenido">
+      <span class="presentacion-etiqueta">JARDÍN BOTÁNICO DE TEYA</span>
+      <h1>Un solo acceso.<br><em>Tu espacio en Teya.</em></h1>
+      <p>Accede a las herramientas que corresponden a tu cuenta. Los visitantes consultan sus reservas y el personal autorizado administra la plataforma.</p>
+      <div class="presentacion-ventajas"><span>✦ Reservas y comprobantes</span><span>✦ Administración segura por permisos</span><span>✦ Una sola contraseña</span></div>
+    </div>
+    <span class="presentacion-pie">Naturaleza · Aprendizaje · Experiencias</span>
+  </section>
+
+  <section class="acceso-panel" aria-labelledby="titulo-acceso">
+    <div class="acceso-cabecera"><span class="acceso-sobrelinea">BIENVENIDO A TEYA</span>
+      <h2 id="titulo-acceso">{{modo==='entrar'?'Iniciar sesión':modo==='registrar'?'Crear cuenta de visitante':'Recuperar acceso'}}</h2>
+      <p *ngIf="modo==='entrar'">Ingresa tus credenciales. Identificaremos tus permisos automáticamente.</p>
+      <p *ngIf="modo==='registrar'">Regístrate para consultar tus reservas, folios y tickets.</p>
+      <p *ngIf="modo==='recuperar'">Te enviaremos instrucciones para recuperar tu contraseña.</p>
+    </div>
+    <nav class="tabs" aria-label="Opciones de acceso"><button type="button" [class.seleccionada]="modo==='entrar'" (click)="modo='entrar';error='';mensaje=''">Iniciar sesión</button><button type="button" [class.seleccionada]="modo==='registrar'" (click)="modo='registrar';error='';mensaje=''">Crear cuenta</button></nav>
+    <form (ngSubmit)="enviar()" #formAcceso="ngForm">
+      <label *ngIf="modo==='registrar'">Nombre completo<input [(ngModel)]="nombre" name="nombre" required minlength="2" maxlength="120" autocomplete="name" placeholder="Nombre y apellidos"></label>
+      <label>Correo electrónico<input [(ngModel)]="email" name="email" type="email" required autocomplete="email" placeholder="correo@ejemplo.com"></label>
+      <label *ngIf="modo!=='recuperar'">Contraseña<input [(ngModel)]="password" name="password" type="password" minlength="8" required [autocomplete]="modo==='registrar'?'new-password':'current-password'" placeholder="Mínimo 8 caracteres"></label>
+      <div *ngIf="modo==='registrar'" class="aviso-registro-legal">
+        <label class="terminos-registro"><input type="checkbox" name="aceptaTerminos" [(ngModel)]="aceptaTerminos" required> <span>He leído y acepto los <button type="button" class="enlace-legal-inline" (click)="abrirDocumento('terminos')">Términos y condiciones</button> (obligatorio).</span></label>
+        <p>Antes de continuar, consulta el <button type="button" class="enlace-legal-inline" (click)="abrirDocumento('privacidad')">Aviso de privacidad</button> para conocer cómo se utilizarán tus datos. No es necesario aceptar comunicaciones comerciales para registrarte.</p>
+      </div>
+      <p *ngIf="error" class="error" role="alert">{{error}}</p><p *ngIf="mensaje" class="exito" role="status">{{mensaje}}</p>
+      <button class="boton-principal" type="submit" [disabled]="ocupado||formAcceso.invalid||(modo==='registrar'&&!aceptaTerminos)">{{ocupado?'Procesando…':modo==='registrar'?'Crear cuenta':modo==='recuperar'?'Enviar instrucciones':'Entrar a mi cuenta'}} →</button>
+    </form>
+    <button *ngIf="modo!=='recuperar'" type="button" class="enlace-recuperar" (click)="modo='recuperar';error='';mensaje=''">¿Olvidaste tu contraseña?</button>
+    <button *ngIf="modo==='recuperar'" type="button" class="enlace-recuperar" (click)="modo='entrar';error='';mensaje=''">← Volver a iniciar sesión</button>
+    <details class="recuperacion-confirmada"><summary>¿Llegaste desde un correo de recuperación?</summary>
+      <form (ngSubmit)="actualizarPassword()" #formPassword="ngForm"><label>Nueva contraseña<input [(ngModel)]="nuevaPassword" type="password" name="nuevaPassword" minlength="8" autocomplete="new-password" required></label><button type="submit" [disabled]="ocupado||formPassword.invalid">Actualizar contraseña</button></form>
+    </details>
+    <p class="acceso-nota">El registro de nuevas cuentas está disponible para visitantes. Los permisos administrativos son asignados únicamente por personal autorizado.</p>
+  </section>
+  <dialog #dialogoLegal class="dialogo-legal" aria-label="Consultar documento legal">
+    <div class="dialogo-legal-barra"><strong>Información legal de Teya</strong><button type="button" class="cerrar-dialogo-legal" (click)="cerrarDocumento()" aria-label="Cerrar documento y volver al registro">Cerrar ✕</button></div>
+    <app-legal [documento]="documentoLegal" [dentroDeDialogo]="true"></app-legal>
+  </dialog>
+</main>

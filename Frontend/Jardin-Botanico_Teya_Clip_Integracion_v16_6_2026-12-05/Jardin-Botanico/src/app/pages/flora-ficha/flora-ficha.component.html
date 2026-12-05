@@ -1,0 +1,56 @@
+<div class="flora-detalle">
+  <div class="estado-panel" *ngIf="cargando" role="status">Consultando información botánica…</div>
+  <section class="estado-panel" *ngIf="!cargando && error" role="alert"><h1>Ficha no disponible</h1><p>{{error}}</p><a routerLink="/flora">Volver al catálogo botánico →</a></section>
+
+  <ng-container *ngIf="ficha as f">
+    <header class="ficha-hero">
+      <div class="ficha-hero__texto">
+        <span class="eyebrow">FICHA BOTÁNICA · JARDÍN DE TEYA</span>
+        <h1>{{f.nombre_comun}}</h1>
+        <p class="nombre-cientifico"><em>{{f.nombre_cientifico}}</em></p>
+        <span class="hero-familia" *ngIf="f.familia">Familia botánica: {{f.familia}}</span>
+      </div>
+    </header>
+
+    <section class="ficha-fotografia" *ngIf="f.imagen_url" aria-labelledby="ficha-fotografia-titulo">
+      <div class="ficha-fotografia__intro">
+        <span class="eyebrow">OBSERVACIÓN BOTÁNICA</span>
+        <h2 id="ficha-fotografia-titulo">Observa la especie</h2>
+        <p>La fotografía se muestra completa, sin recortes. Selecciónala para verla a pantalla completa.</p>
+      </div>
+      <button #botonAbrirFoto type="button" class="ficha-fotografia__vista" (click)="abrirFotografia()"
+        [attr.aria-label]="'Ver fotografía completa de ' + f.nombre_comun" aria-haspopup="dialog">
+        <img [src]="f.imagen_url" [alt]="'Fotografía de ' + f.nombre_comun" loading="lazy">
+        <span class="ficha-fotografia__pista" aria-hidden="true">Ver a pantalla completa ↗</span>
+      </button>
+    </section>
+
+    <div class="ficha-cuerpo">
+      <article class="informacion-principal">
+        <span class="eyebrow">CONOCE ESTA ESPECIE</span>
+        <h2>Descripción botánica</h2>
+        <p class="descripcion" *ngIf="f.descripcion">{{f.descripcion}}</p>
+        <p class="sin-informacion" *ngIf="!f.descripcion">La descripción de esta especie aún no está disponible.</p>
+
+        <section class="cuidados" *ngIf="f.cuidados" aria-labelledby="cuidados-titulo"><span class="eyebrow">CUIDADO Y PRESERVACIÓN</span><h3 id="cuidados-titulo">Cuidados y conservación</h3><p>{{f.cuidados}}</p></section>
+      </article>
+      <aside class="ficha-aside"><span class="eyebrow">IDENTIFICACIÓN BOTÁNICA</span><h2>Datos de la especie</h2><dl><div><dt>Nombre común</dt><dd>{{f.nombre_comun}}</dd></div><div><dt>Nombre científico</dt><dd><em>{{f.nombre_cientifico}}</em></dd></div><div *ngIf="f.familia"><dt>Familia</dt><dd>{{f.familia}}</dd></div></dl><a routerLink="/flora" class="boton-volver">Explorar otras especies <span aria-hidden="true">→</span></a><a routerLink="/jardin" class="enlace-jardin">Conocer el Jardín Botánico ↗</a></aside>
+    </div>
+    <aside class="ficha-cierre"><div><span class="eyebrow">NATURALEZA Y CONOCIMIENTO</span><h2>Cada especie cuenta una historia</h2><p>Descubre otras plantas documentadas y los espacios que forman parte del jardín.</p></div><a routerLink="/flora">Ver catálogo de flora →</a></aside>
+  </ng-container>
+
+  <!-- El dialog nativo utiliza la capa superior del navegador, independiente del scroll de la página. -->
+  <dialog #fotoDialog class="foto-modal" (close)="alCerrarDialogo()"
+    [attr.aria-label]="'Fotografía completa de ' + (ficha?.nombre_comun || 'la especie')">
+    <div class="foto-modal__dialogo">
+      <div class="foto-modal__barra">
+        <span class="foto-modal__nombre">{{ficha?.nombre_comun}} <small>· Fotografía botánica</small></span>
+        <button #cerrarFoto type="button" class="foto-modal__cerrar" (click)="cerrarFotografia()" aria-label="Cerrar fotografía">✕</button>
+      </div>
+      <div class="foto-modal__lienzo">
+        <img *ngIf="ficha?.imagen_url" [src]="ficha?.imagen_url" [alt]="'Fotografía completa de ' + ficha?.nombre_comun" draggable="false">
+      </div>
+      <p class="foto-modal__ayuda">Imagen completa sin recortes · Presiona Esc para cerrar</p>
+    </div>
+  </dialog>
+</div>

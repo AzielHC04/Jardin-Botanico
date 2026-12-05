@@ -1,0 +1,87 @@
+<div class="reservas-page">
+  <section class="teya-page-hero reservas-hero">
+    <div class="teya-page-hero__content">
+      
+      <span class="teya-eyebrow">GESTIÓN DE RESERVAS</span>
+      <h2>Reservas</h2>
+      <p>Consulta y administra las solicitudes recibidas desde el sitio. Usa la búsqueda y los filtros para resolver cada caso con rapidez.</p>
+    </div>
+    <div class="teya-page-hero__action">
+      <div class="teya-page-hero__mark" aria-hidden="true"><span class="teya-icon teya-icon--reservas"></span></div>
+    </div>
+  </section>
+
+  <section class="stats-grid" aria-label="Resumen de reservas">
+    <article class="teya-card"><span>Total</span><strong>{{ reservas.length }}</strong><small>Solicitudes registradas</small></article>
+    <article class="teya-card"><span>Pendientes</span><strong>{{ totalPendientes }}</strong><small>Requieren revisión</small></article>
+    <article class="teya-card"><span>Confirmadas</span><strong>{{ totalConfirmadas }}</strong><small>Listas para asistir</small></article>
+    <article class="teya-card"><span>Canceladas</span><strong>{{ totalCanceladas }}</strong><small>Sin acceso vigente</small></article>
+  </section>
+
+  <section class="herramientas teya-card" aria-label="Buscar y filtrar reservas">
+    <div class="herramientas-titulo"><div><span class="teya-eyebrow">GESTIÓN DE SOLICITUDES</span><h3>Listado de reservas</h3></div><span class="contador-lista">{{ reservasFiltradas.length }} resultados</span></div>
+    <label class="buscar-label" for="buscar-reserva">Buscar por nombre, folio o correo</label>
+    <div class="buscar-contenedor"><span class="buscar-icono" aria-hidden="true"><span class="teya-icon teya-icon--contenido"></span></span><input id="buscar-reserva" class="teya-input" type="search" name="busqueda" [(ngModel)]="busqueda" placeholder="Buscar reserva…" autocomplete="off"></div>
+    <div class="filtros" role="group" aria-label="Filtrar por estado">
+      <button type="button" [class.active]="filtroActual === 'todas'" [attr.aria-pressed]="filtroActual === 'todas'" (click)="cambiarFiltro('todas')">Todas</button>
+      <button type="button" [class.active]="filtroActual === 'pendiente'" [attr.aria-pressed]="filtroActual === 'pendiente'" (click)="cambiarFiltro('pendiente')">Pendientes</button>
+      <button type="button" [class.active]="filtroActual === 'confirmada'" [attr.aria-pressed]="filtroActual === 'confirmada'" (click)="cambiarFiltro('confirmada')">Confirmadas</button>
+      <button type="button" [class.active]="filtroActual === 'cancelada'" [attr.aria-pressed]="filtroActual === 'cancelada'" (click)="cambiarFiltro('cancelada')">Canceladas</button>
+    </div>
+  </section>
+
+  <div class="estado-panel" *ngIf="cargando">Cargando reservas...</div>
+
+  <div class="estado-panel error" *ngIf="!cargando && errorCarga">
+    <p>No fue posible cargar las reservas.</p>
+    <button type="button" (click)="cargarReservas()">Intentar nuevamente</button>
+  </div>
+
+  <div class="mensaje-error" role="alert" *ngIf="mensajeError">{{ mensajeError }}</div>
+
+  <div class="estado-panel" *ngIf="!cargando && !errorCarga && reservasFiltradas.length === 0">No hay reservas que coincidan con los filtros o la búsqueda.</div>
+
+  <section class="reservas-lista" *ngIf="!cargando && !errorCarga && reservasFiltradas.length > 0">
+    <article class="reserva-card teya-card" *ngFor="let reserva of reservasFiltradas">
+      <div class="evento-info">
+        <div class="evento-imagen" *ngIf="reserva.evento?.imagen_url">
+          <img [src]="reserva.evento?.imagen_url" [alt]="reserva.evento?.titulo || 'Evento'">
+        </div>
+        <div class="evento-imagen evento-imagen--placeholder" *ngIf="!reserva.evento?.imagen_url" aria-hidden="true"><span class="teya-icon teya-icon--eventos"></span></div>
+
+        <div class="evento-texto">
+          <span class="estado-badge" [class.pendiente]="reserva.estado === 'pendiente'" [class.confirmada]="reserva.estado === 'confirmada'" [class.cancelada]="reserva.estado === 'cancelada'">{{ reserva.estado }}</span>
+          <h2>{{ reserva.evento?.titulo || 'Evento' }}</h2>
+          <p>{{ formatearFechaEvento(reserva.evento?.fecha_inicio) }}</p>
+        </div>
+      </div>
+
+      <div class="datos-grid">
+        <div><span>Cliente</span><strong>{{ reserva.nombre }}</strong></div>
+        <div><span>Personas</span><strong>{{ reserva.cantidad_personas }}</strong></div>
+        <div><span>Correo</span><a [href]="'mailto:' + reserva.email">{{ reserva.email }}</a></div>
+        <div><span>Teléfono</span><a [href]="'tel:' + reserva.telefono">{{ reserva.telefono }}</a></div>
+        <div><span>Monto</span><strong>{{ formatearMonto(reserva) }}</strong></div>
+        <div><span>Solicitud</span><strong>{{ formatearFechaSolicitud(reserva.created_at) }}</strong></div>
+      </div>
+
+      <div class="datos-grid" *ngIf="reserva.folio">
+        <div><span>Folio</span><strong>{{ reserva.folio }}</strong></div>
+        <div><span>Pago</span><strong>{{ reserva.estado_pago }}</strong></div>
+        <div><span>Acceso QR</span><strong>{{ reserva.estado_acceso }}</strong></div>
+        <div *ngIf="reserva.estado_pago === 'pendiente' && reserva.expira_en"><span>Vencimiento del pago</span><strong>{{ reserva.expira_en | date:'short' }}</strong></div>
+      </div>
+
+      <p class="estado-panel estado-panel--inline" *ngIf="reserva.estado_pago==='pendiente'">El pago no está acreditado: no es posible confirmar esta reserva ni emitir el QR.</p>
+
+      <div class="mensaje-cliente" *ngIf="reserva.mensaje"><span>Mensaje del visitante</span><p>{{ reserva.mensaje }}</p></div>
+
+      <div class="acciones">
+        <span>Cambiar estado:</span>
+        <button type="button" class="btn-pendiente" [class.active]="reserva.estado === 'pendiente'" [attr.aria-pressed]="reserva.estado === 'pendiente'" [disabled]="reservaActualizandoId === reserva.id" (click)="cambiarEstado(reserva, 'pendiente')">Pendiente</button>
+        <button type="button" class="btn-confirmar" [class.active]="reserva.estado === 'confirmada'" [attr.aria-pressed]="reserva.estado === 'confirmada'" [disabled]="reservaActualizandoId === reserva.id || (reserva.estado_pago !== 'no_requerido' && reserva.estado_pago !== 'pagado')" (click)="cambiarEstado(reserva, 'confirmada')">Confirmar</button>
+        <button type="button" class="btn-cancelar" [class.active]="reserva.estado === 'cancelada'" [attr.aria-pressed]="reserva.estado === 'cancelada'" [disabled]="reservaActualizandoId === reserva.id" (click)="cambiarEstado(reserva, 'cancelada')">Cancelar</button>
+      </div>
+    </article>
+  </section>
+</div>

@@ -1,0 +1,75 @@
+<main class="contacto-page">
+  <header class="contacto-hero teya-hero teya-hero--contacto">
+    <div class="hero-fotografia" aria-hidden="true"><img [src]="textosPagina.imagen(bloquesPagina, 'hero', 'principal', 'assets/jardin.jpg')" alt="" fetchpriority="high"></div>
+    <div class="hero-interior">
+      <span class="etiqueta">{{txt('hero','etiqueta','PLANEA TU VISITA')}}</span>
+      <h1>{{txt('hero','titulo','Ubicación y contacto')}}</h1>
+      <p>{{txt('hero','texto','Encuentra la información necesaria para conocer y visitar el Jardín Botánico de Teya.')}}</p>
+      <a class="hero-accion" *ngIf="mapsUrl as url" [href]="url" target="_blank" rel="noopener noreferrer">Cómo llegar al jardín <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <section class="contacto-intro" aria-labelledby="contacto-intro-titulo">
+    <div>
+      <span class="etiqueta">ESTAMOS PARA ORIENTARTE</span>
+      <h2 id="contacto-intro-titulo">Prepara tu encuentro con la naturaleza</h2>
+    </div>
+    <p>Consulta nuestros canales de atención, la ubicación y los horarios antes de tu visita. La información se mantiene actualizada desde la administración del jardín.</p>
+  </section>
+
+  <div *ngIf="cargando" class="contacto-mensaje" role="status">Cargando información de contacto…</div>
+  <div *ngIf="errorCarga" class="contacto-mensaje contacto-mensaje-error" role="alert">
+    <p>No fue posible cargar los datos del jardín en este momento.</p>
+    <button type="button" (click)="cargarConfiguracion()">Volver a intentar <span aria-hidden="true">↻</span></button>
+  </div>
+
+  <section *ngIf="infoJardin as info" class="contacto-principal" aria-label="Información de contacto y ubicación">
+    <div class="contacto-datos">
+      <div class="datos-encabezado">
+        <span class="etiqueta">INFORMACIÓN DEL JARDÍN</span>
+        <h2>{{info.nombre || 'Jardín Botánico de Teya'}}</h2>
+        <p *ngIf="info.descripcion">{{info.descripcion}}</p>
+      </div>
+      <div class="dato" *ngIf="info.direccion">
+        <span class="dato-icono" aria-hidden="true">⌖</span>
+        <div><h3>Dirección</h3><p>{{info.direccion}}</p><small *ngIf="info.referencia">{{info.referencia}}</small></div>
+      </div>
+      <div class="dato" *ngIf="info.horarios_atencion">
+        <span class="dato-icono" aria-hidden="true">◷</span>
+        <div><h3>Horarios de atención</h3><p class="texto-prelinea">{{info.horarios_atencion}}</p></div>
+      </div>
+      <div class="dato" *ngIf="info.telefono">
+        <span class="dato-icono" aria-hidden="true">☎</span>
+        <div><h3>Teléfono</h3><a *ngIf="telefonoUrl as url; else telefonoTexto" [href]="url">{{info.telefono}}</a><ng-template #telefonoTexto><p>{{info.telefono}}</p></ng-template></div>
+      </div>
+      <div class="dato" *ngIf="info.whatsapp">
+        <span class="dato-icono" aria-hidden="true">✆</span>
+        <div><h3>WhatsApp</h3><a *ngIf="whatsappUrl as url; else whatsappTexto" [href]="url" target="_blank" rel="noopener noreferrer">{{info.whatsapp}} <span aria-hidden="true">↗</span></a><ng-template #whatsappTexto><p>{{info.whatsapp}}</p></ng-template></div>
+      </div>
+      <div class="dato" *ngIf="info.email">
+        <span class="dato-icono" aria-hidden="true">✉</span>
+        <div><h3>Correo electrónico</h3><a *ngIf="emailUrl as url; else emailTexto" [href]="url">{{info.email}}</a><ng-template #emailTexto><p>{{info.email}}</p></ng-template></div>
+      </div>
+      <div class="datos-acciones" *ngIf="mapsUrl || emailUrl">
+        <a *ngIf="mapsUrl as url" class="boton boton-primario" [href]="url" target="_blank" rel="noopener noreferrer">Abrir indicaciones <span aria-hidden="true">↗</span></a>
+        <a *ngIf="emailUrl as url" class="boton boton-contorno" [href]="url">Enviar un correo <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="contacto-ubicacion">
+      <div class="ubicacion-cabecera"><span class="etiqueta">ENCUÉNTRANOS</span><h2>Tu ruta hacia Teya</h2><p>Ubica el jardín y consulta la mejor ruta antes de salir.</p></div>
+      <div *ngIf="mapaEmbedUrl; else mapaAlterno" class="mapa-encuadre">
+        <iframe [src]="mapaEmbedUrl" title="Ubicación del Jardín Botánico de Teya en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <ng-template #mapaAlterno>
+        <div class="mapa-no-disponible"><span aria-hidden="true">⌖</span><h3>Consulta la ubicación</h3><p>El mapa interactivo no está disponible por ahora. Puedes consultar las indicaciones desde el enlace de Google Maps.</p><a *ngIf="mapsUrl as url" [href]="url" target="_blank" rel="noopener noreferrer">Ver ubicación <span aria-hidden="true">↗</span></a></div>
+      </ng-template>
+      <p class="ubicacion-nota">La ruta y las indicaciones dependen del servicio de mapas. Confirma los horarios antes de desplazarte.</p>
+    </div>
+  </section>
+
+  <aside class="contacto-cierre" aria-labelledby="contacto-cierre-titulo">
+    <div><span class="etiqueta">EDUCACIÓN Y NATURALEZA</span><h2 id="contacto-cierre-titulo">¿Organizas una visita escolar?</h2><p>Conoce los paquetes para instituciones educativas y envía tu formato de requerimientos desde la sección de Visitas escolares.</p></div>
+    <a routerLink="/visitas-escolares">Conocer visitas escolares <span aria-hidden="true">↗</span></a>
+  </aside>
+</main>

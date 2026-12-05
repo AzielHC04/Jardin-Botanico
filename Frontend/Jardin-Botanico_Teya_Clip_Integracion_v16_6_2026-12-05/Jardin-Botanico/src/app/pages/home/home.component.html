@@ -1,0 +1,341 @@
+<div class="home-container">
+
+  <section class="hero-banner teya-hero teya-hero--home" aria-label="Presentación del Jardín Botánico de Teya"
+           (mouseenter)="pausarInteraccion(true)" (mouseleave)="pausarInteraccion(false)"
+           (focusin)="pausarInteraccion(true)" (focusout)="pausarInteraccion(false)">
+
+    <ng-container *ngIf="banners.length; else bannerPredeterminado">
+      <img *ngFor="let banner of banners; let i = index"
+           class="banner-img" [class.banner-img--activa]="bannerIndex === i"
+           [src]="banner.imagen_url"
+           [alt]="bannerIndex === i ? (banner.titulo || 'Vista del Jardín Botánico de Teya') : ''"
+           [attr.aria-hidden]="bannerIndex !== i"
+           [attr.loading]="i === 0 ? 'eager' : 'lazy'">
+    </ng-container>
+    <ng-template #bannerPredeterminado>
+      <img class="banner-img banner-img--activa" src="assets/b.jpg" alt="Jardín Botánico de Teya">
+    </ng-template>
+
+    <div class="banner-overlay">
+      <span class="hero-tag">{{ heroContenido.etiqueta }}</span>
+      <h1>{{ bannerActual?.titulo || configuracionSitio?.nombre || 'Jardín Botánico de Teya' }}</h1>
+      <p>{{ bannerActual?.descripcion || configuracionSitio?.descripcion || 'Naturaleza, historia y experiencias que conectan con la riqueza cultural y botánica de Yucatán.' }}</p>
+      <div class="hero-actions">
+        <a *ngIf="bannerActual?.ruta_boton" [routerLink]="bannerActual?.ruta_boton" class="btn-primary">{{ bannerActual?.texto_boton || 'Conocer más' }}</a>
+        <a *ngIf="heroContenido.ruta_boton_secundario" [routerLink]="heroContenido.ruta_boton_secundario" class="btn-secondary-light">{{ heroContenido.texto_boton_secundario }}</a>
+      </div>
+    </div>
+
+    <div class="hero-controls" *ngIf="banners.length > 1" role="group" aria-label="Controles del carrusel">
+      <button type="button" class="hero-control-arrow" (click)="anteriorBanner()" aria-label="Imagen anterior">‹</button>
+      <div class="hero-pagination" role="group" aria-label="Elegir imagen del carrusel">
+        <button *ngFor="let banner of banners; let i = index" type="button"
+                [class.is-current]="bannerIndex === i"
+                [attr.aria-current]="bannerIndex === i ? 'true' : null"
+                [attr.aria-label]="'Mostrar imagen ' + (i + 1) + ' de ' + banners.length"
+                (click)="seleccionarBanner(i)">
+          <span class="hero-pagination-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+      <button type="button" class="hero-control-arrow" (click)="siguienteBanner()" aria-label="Siguiente imagen">›</button>
+      <button type="button" class="hero-playback" (click)="alternarReproduccion()"
+              [attr.aria-label]="carruselPausado ? 'Reanudar carrusel automático' : 'Pausar carrusel automático'"
+              [attr.aria-pressed]="carruselPausado">{{ carruselPausado ? 'Reproducir' : 'Pausar' }}</button>
+    </div>
+  </section>
+
+  <section class="home-orientacion" aria-labelledby="orientacion-titulo">
+    <div class="orientacion-intro">
+      <span class="subheading">PLANEA TU EXPERIENCIA</span>
+      <h2 id="orientacion-titulo">Una visita para cada interés</h2>
+      <p>Explora los espacios y actividades según el motivo de tu visita.</p>
+    </div>
+    <div class="orientacion-grid">
+      <a routerLink="/visitas-escolares" class="orientacion-card">
+        <span class="orientacion-numero">01 / Educación</span>
+        <h3>Grupos escolares</h3>
+        <p>Conoce las opciones disponibles para organizar una visita educativa.</p>
+        <span class="orientacion-link">Explorar visitas escolares <span aria-hidden="true">→</span></span>
+      </a>
+      <a routerLink="/flora" class="orientacion-card">
+        <span class="orientacion-numero">02 / Conocimiento</span>
+        <h3>Botánica e investigación</h3>
+        <p>Consulta el catálogo de flora y descubre las especies documentadas.</p>
+        <span class="orientacion-link">Consultar flora <span aria-hidden="true">→</span></span>
+      </a>
+      <a routerLink="/experiencias" class="orientacion-card">
+        <span class="orientacion-numero">03 / Descubrimiento</span>
+        <h3>Visitantes y turistas</h3>
+        <p>Encuentra experiencias para conocer el jardín a tu propio ritmo.</p>
+        <span class="orientacion-link">Ver experiencias <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <div class="orientacion-instituciones">
+      <span>¿Representas a una institución?</span>
+      <a routerLink="/contacto">Consulta nuestros canales de contacto <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="garden-intro">
+
+    <div class="garden-image">
+
+      <img
+        [src]="introduccionContenido.imagen_url || 'assets/J.jpg'"
+        [alt]="introduccionContenido.titulo || 'Jardín Botánico de Teya'"
+        loading="lazy"
+      >
+
+    </div>
+
+
+    <div class="garden-content">
+
+      <span class="subheading">
+        {{ introduccionContenido.etiqueta }}
+      </span>
+
+      <h2>
+        {{ introduccionContenido.titulo }}
+      </h2>
+
+      <div class="section-divider"></div>
+
+      <p *ngIf="introduccionContenido.texto">
+        {{ introduccionContenido.texto }}
+      </p>
+
+      <p *ngIf="introduccionContenido.texto_secundario">
+        {{ introduccionContenido.texto_secundario }}
+      </p>
+
+      <a
+        *ngIf="introduccionContenido.ruta_boton"
+        [routerLink]="introduccionContenido.ruta_boton"
+        class="text-link"
+      >
+        {{ introduccionContenido.texto_boton }}
+        <span>→</span>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <section class="content-section experiences-section">
+
+    <div class="section-header">
+
+      <span class="subheading">
+        {{ experienciasContenido.etiqueta }}
+      </span>
+
+      <h2>
+        {{ experienciasContenido.titulo }}
+      </h2>
+
+      <div class="header-divider"></div>
+
+      <p
+        class="section-description"
+        *ngIf="experienciasContenido.texto"
+      >
+        {{ experienciasContenido.texto }}
+      </p>
+
+    </div>
+
+
+    <div class="experiences-grid">
+
+      <article
+        class="experience-card"
+        *ngFor="let experiencia of experienciasDestacadas; let i = index"
+      >
+
+        <div class="experience-image">
+
+          <img
+            [src]="experiencia.imagen"
+            [alt]="experiencia.titulo"
+            loading="lazy"
+          >
+
+        </div>
+
+
+        <div class="experience-content">
+
+          <span class="card-number">
+            {{ (i + 1).toString().padStart(2, '0') }}
+          </span>
+
+          <h3>
+            {{ experiencia.titulo }}
+          </h3>
+
+          <p>
+            {{ experiencia.descripcion }}
+          </p>
+
+          <a
+            [routerLink]="experiencia.ruta"
+            class="card-link"
+          >
+            Descubrir
+            <span>→</span>
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <div class="section-action">
+
+      <a
+        *ngIf="experienciasContenido.ruta_boton"
+        [routerLink]="experienciasContenido.ruta_boton"
+        class="btn-outline"
+      >
+        {{ experienciasContenido.texto_boton }}
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <section class="content-section events-preview">
+
+    <div class="section-header-inline">
+
+      <div>
+
+        <span class="subheading">
+          {{ eventosContenido.etiqueta }}
+        </span>
+
+        <h2>
+          {{ eventosContenido.titulo }}
+        </h2>
+
+      </div>
+
+
+      <a
+        *ngIf="eventosContenido.ruta_boton"
+        [routerLink]="eventosContenido.ruta_boton"
+        class="text-link desktop-link"
+      >
+        {{ eventosContenido.texto_boton }}
+        <span>→</span>
+      </a>
+
+    </div>
+
+
+    <div
+      class="featured-events-grid"
+      *ngIf="eventosDestacados.length > 0"
+    >
+
+      <app-evento-card
+        *ngFor="let evento of eventosDestacados"
+        [evento]="{
+          id: evento.id,
+          titulo: evento.titulo,
+          descripcion: evento.descripcion,
+          horario: evento.horario,
+          precio: evento.precio,
+          imagen: evento.imagen,
+          etiqueta: etiquetaEventoDestacado
+        }"
+      >
+      </app-evento-card>
+
+    </div>
+
+
+    <div
+      class="home-no-events"
+      *ngIf="!cargandoEventos && eventosDestacados.length === 0"
+    >
+
+      <p>
+        {{ textoSinEventos }}
+      </p>
+
+    </div>
+
+
+    <div class="mobile-events-link">
+
+      <a
+        *ngIf="eventosContenido.ruta_boton"
+        [routerLink]="eventosContenido.ruta_boton"
+        class="btn-outline"
+      >
+        {{ eventosContenido.texto_boton }}
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <section class="visit-section">
+
+    <div class="visit-content">
+
+      <span class="visit-eyebrow">
+        {{ visitanosContenido.etiqueta }}
+      </span>
+
+      <h2>
+        {{ visitanosContenido.titulo }}
+      </h2>
+
+      <p>
+        {{ configuracionSitio?.nombre || 'Jardín Botánico de Teya' }}
+      </p>
+
+      <address>
+        {{ configuracionSitio?.direccion || 'Carretera Mérida - Cancún Km 11.2, C.P. 97370, Yucatán' }}
+        <ng-container *ngIf="configuracionSitio?.referencia">
+          <br>
+          {{ configuracionSitio?.referencia }}
+        </ng-container>
+      </address>
+
+    </div>
+
+
+    <div class="visit-actions">
+
+      <a
+        *ngIf="configuracionSitio?.google_maps_url"
+        [href]="configuracionSitio?.google_maps_url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-visit-primary"
+      >
+        {{ visitanosContenido.texto_boton }}
+      </a>
+
+      <a
+        *ngIf="visitanosContenido.ruta_boton_secundario"
+        [routerLink]="visitanosContenido.ruta_boton_secundario"
+        class="btn-visit-secondary"
+      >
+        {{ visitanosContenido.texto_boton_secundario }}
+      </a>
+
+    </div>
+
+  </section>
+
+</div>

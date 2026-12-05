@@ -1,0 +1,77 @@
+<main class="admin-pagina-editable" *ngIf="pagina as actual; else paginaInvalida">
+  <header class="editor-hero teya-page-hero">
+    <div class="teya-page-hero__content">
+      <span class="teya-eyebrow">CONTENIDO · PÁGINAS PÚBLICAS</span>
+      <h1>Editar {{actual.nombre}}</h1>
+      <p>Personaliza fotografías, títulos y textos sin modificar el código. Revisa los cambios antes de publicarlos.</p>
+      <div class="editor-hero-acciones">
+        <button type="button" class="editor-enlace-publico" (click)="navegarA(actual.ruta)" [disabled]="cargando || guardando || subiendoImagen">Ver página pública <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <div class="teya-page-hero__mark" aria-hidden="true"><span class="teya-icon teya-icon--contenido"></span></div>
+  </header>
+
+  <nav class="editor-navegacion" aria-label="Navegación de editores públicos">
+    <button class="editor-volver" type="button" (click)="navegarA('/admin/contenido')" [disabled]="cargando || guardando || subiendoImagen">
+      <span aria-hidden="true">←</span> Volver a Contenido general
+    </button>
+    <div class="editor-nav-separador" aria-hidden="true"></div>
+    <div class="editor-nav-contenido">
+      <span class="editor-nav-titulo">Cambiar de sección</span>
+      <div class="editor-nav-enlaces">
+        <button *ngFor="let otra of paginasDisponibles" type="button" class="editor-nav-enlace"
+          [class.editor-nav-enlace--activa]="otra.pagina === actual.pagina"
+          [attr.aria-current]="otra.pagina === actual.pagina ? 'page' : null"
+          [disabled]="otra.pagina === actual.pagina || cargando || guardando || subiendoImagen"
+          (click)="navegarA('/admin/contenido/paginas/' + otra.pagina)">{{otra.nombre}}</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="editor-instruccion">
+    <div><span class="editor-kicker">EDITOR INSTITUCIONAL</span><h2>Personaliza cada sección</h2><p>Los campos actuales se conservan hasta que pulses «Guardar todos los cambios».</p></div>
+    <span class="editor-contador">{{actual.secciones.length}} secciones editables</span>
+  </div>
+
+  <p *ngIf="cargando" class="editor-aviso" role="status">Cargando contenido de {{actual.nombre}}…</p>
+  <p *ngIf="error" class="editor-aviso editor-aviso--error" role="alert">{{error}}</p>
+  <p *ngIf="errorImagen" class="editor-aviso editor-aviso--error" role="alert">{{errorImagen}}</p>
+  <p *ngIf="exito" class="editor-aviso editor-aviso--exito" role="status">{{exito}}</p>
+
+  <form *ngIf="!cargando" [formGroup]="formulario" (ngSubmit)="guardar()">
+    <div formArrayName="bloques" class="editor-secciones">
+      <section class="editor-bloque" *ngFor="let bloque of bloques.controls; let i=index" [formGroupName]="i">
+        <div class="grupo-encabezado" *ngIf="grupoAnterior(i)">{{actual.secciones[i].grupo || 'CONTENIDO DE LA PÁGINA'}}</div>
+        <div class="editor-bloque-titulo"><span class="editor-numero">{{i + 1 < 10 ? '0' : ''}}{{i + 1}}</span><div><h2>{{actual.secciones[i].nombre}}</h2><p>{{esHero(i) ? 'Fotografía y presentación de la página pública' : esPaquete(i) ? 'Información y tarifa del paquete' : 'Textos visibles para los visitantes'}}</p></div></div>
+
+        <div class="editor-imagen" *ngIf="esHero(i)">
+          <div class="editor-imagen-titulo"><div><strong>Fotografía del encabezado</strong><p>JPG, PNG o WebP · Hasta 5 MB. Se verá en la parte superior de {{actual.nombre}}.</p></div><span class="editor-etiqueta-imagen">PORTADA</span></div>
+          <div class="editor-imagen-contenido">
+            <div class="editor-imagen-preview">
+              <img [src]="bloque.get('imagen_url')?.value || imagenRespaldo()" alt="Vista previa de la fotografía del encabezado" loading="lazy">
+              <span>{{bloque.get('imagen_url')?.value ? 'IMAGEN PERSONALIZADA' : 'IMAGEN PREDETERMINADA'}}</span>
+            </div>
+            <div class="editor-imagen-acciones">
+              <label class="editor-subir">{{subiendoImagen ? 'Subiendo fotografía…' : 'Seleccionar fotografía'}}<input type="file" accept="image/jpeg,image/png,image/webp" [disabled]="subiendoImagen || guardando" (change)="seleccionarImagen($event,i)" aria-label="Seleccionar fotografía del encabezado"></label>
+              <button type="button" class="editor-restablecer" [disabled]="subiendoImagen || !bloque.get('imagen_url')?.value" (click)="quitarImagen(i)">Usar imagen predeterminada</button>
+              <p>Al subirla se prepara la imagen. Debes guardar los cambios para publicarla.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-campos">
+          <label *ngIf="esPaquete(i)" class="editor-campo">Precio por alumno (MXN)<input type="number" min="0" max="999999" step="0.01" formControlName="precio_mxn" required><small>Importe por alumno, sin símbolo de moneda.</small></label>
+          <label class="editor-campo">Etiqueta<input formControlName="etiqueta" maxlength="120" placeholder="Ej. NATURALEZA Y CONOCIMIENTO"></label>
+          <label class="editor-campo">Título<input formControlName="titulo" maxlength="200" required></label>
+          <label class="editor-campo editor-campo--ancho">{{esPaquete(i) ? 'Incluye (una línea por beneficio)' : 'Descripción'}}<textarea formControlName="texto" rows="4" maxlength="4000"></textarea></label>
+          <label class="editor-campo editor-campo--ancho">{{esPaquete(i) ? 'Para quién está recomendado' : 'Texto complementario'}}<textarea formControlName="texto_secundario" rows="3" maxlength="4000"></textarea></label>
+        </div>
+      </section>
+    </div>
+    <div class="editor-acciones-final">
+      <div><strong>¿Todo listo para publicar?</strong><p>Los cambios se reflejarán en la página pública después de guardar.</p></div>
+      <button class="editor-guardar" type="submit" [disabled]="formulario.invalid || guardando || subiendoImagen">{{guardando ? 'Guardando…' : subiendoImagen ? 'Subiendo imagen…' : 'Guardar todos los cambios'}}</button>
+    </div>
+  </form>
+</main>
+<ng-template #paginaInvalida><p class="editor-aviso editor-aviso--error">Página no reconocida.</p></ng-template>

@@ -1,0 +1,45 @@
+<div class="resumen-admin">
+  <section class="teya-page-hero teya-page-hero--compact bienvenida">
+    <div class="teya-page-hero__content">
+      <span class="teya-eyebrow">CENTRO DE OPERACIONES</span>
+      <h2>Resumen general</h2>
+      <p>Consulta la actividad del jardín y accede directamente a tus módulos de trabajo.</p>
+    </div>
+    <div class="teya-page-hero__action">
+      <a routerLink="/home" class="teya-btn teya-btn--ghost">Ver sitio público ↗</a>
+      <div class="teya-page-hero__mark" aria-hidden="true"><span class="teya-icon teya-icon--resumen"></span></div>
+    </div>
+  </section>
+
+  <section class="indicadores" aria-label="Indicadores del sistema">
+    <a *ngFor="let indicador of indicadores" [routerLink]="indicador.ruta" class="indicador teya-card">
+      <div class="indicador-top"><span>{{indicador.titulo}}</span><span class="icono"><span class="teya-icon" [ngClass]="indicador.icono"></span></span></div>
+      <strong>{{cargando?'…':indicador.valor===null?'—':indicador.valor}}</strong>
+      <small>{{indicador.descripcion}}</small>
+    </a>
+  </section>
+
+  <p class="aviso" *ngIf="error" role="status">{{error}}</p>
+
+  <div class="secciones-inferiores">
+    <section class="panel-recientes teya-card">
+      <div class="panel-encabezado"><h3>Reservas recientes</h3><a routerLink="/admin/reservas">Ver todas →</a></div>
+      <p *ngIf="cargando" class="vacio">Consultando reservas…</p>
+      <p *ngIf="!cargando && !recientes.length" class="vacio">No hay reservas recientes visibles para esta cuenta.</p>
+      <div class="reserva" *ngFor="let reserva of recientes">
+        <div class="folio-icono" aria-hidden="true"><span class="teya-icon teya-icon--reservas"></span></div>
+        <div class="reserva-info"><strong>{{reserva.nombre}}</strong><small>{{reserva.folio || 'Sin folio'}} · {{reserva.created_at | date:'dd/MM/yyyy'}}</small></div>
+        <span class="estado" [class.confirmada]="reserva.estado === 'confirmada'" [class.cancelada]="reserva.estado === 'cancelada'">{{reserva.estado}}</span>
+      </div>
+    </section>
+
+    <section class="panel-rapidos teya-card">
+      <div class="panel-encabezado"><h3>Accesos rápidos</h3></div>
+      <a *ngFor="let acceso of accesos" [routerLink]="acceso.ruta" class="acceso">
+        <span class="acceso-icono" aria-hidden="true"><span class="teya-icon" [ngClass]="acceso.icono"></span></span>
+        <span><strong>{{acceso.titulo}}</strong><small>{{acceso.descripcion}}</small></span>
+        <b aria-hidden="true">↗</b>
+      </a>
+    </section>
+  </div>
+</div>

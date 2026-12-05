@@ -1,0 +1,40 @@
+<div class="teya-admin">
+  <button type="button" class="menu-fondo" *ngIf="menuAbierto" (click)="cerrarMenu()" aria-label="Cerrar navegación"></button>
+  <aside class="teya-sidebar" [class.abierto]="menuAbierto" aria-label="Navegación administrativa">
+    <a routerLink="/admin" class="admin-marca" (click)="cerrarMenu()">
+      <span class="marca-simbolo">T</span>
+      <span><strong>TEYA</strong><small>ADMINISTRACIÓN</small></span>
+    </a>
+    <div class="sidebar-descripcion">PANEL DE GESTIÓN</div>
+    <nav class="sidebar-nav" aria-label="Módulos administrativos">
+      <section *ngFor="let grupo of grupos" class="grupo-nav">
+        <h2>{{grupo.titulo}}</h2>
+        <ng-container *ngFor="let enlace of grupo.enlaces">
+          <a *ngIf="puedeVer(enlace)" [routerLink]="enlace.ruta" routerLinkActive="activo"
+             [routerLinkActiveOptions]="{exact:true}" (click)="cerrarMenu()">
+            <span class="nav-icono" aria-hidden="true"><span class="teya-icon" [ngClass]="enlace.icono"></span></span>
+            <span class="nav-texto">{{enlace.titulo}}</span>
+            <span *ngIf="(conteo(enlace) || 0) > 0" class="nav-pendientes" [attr.aria-label]="conteo(enlace) + ' pendientes'">{{(conteo(enlace) || 0) > 99 ? '99+' : conteo(enlace)}}</span>
+          </a>
+        </ng-container>
+      </section>
+    </nav>
+    <div class="sidebar-pie">
+      <a routerLink="/admin/seguridad" (click)="cerrarMenu()">♧ Cambiar contraseña</a>
+      <a routerLink="/home" (click)="cerrarMenu()">↗ Ver sitio público</a>
+      <button type="button" (click)="salir()" [disabled]="cerrandoSesion">{{cerrandoSesion?'Cerrando…':'Salir de la cuenta'}}</button>
+    </div>
+  </aside>
+
+  <div class="teya-contenido">
+    <header class="teya-superior">
+      <div class="superior-izquierda">
+        <button type="button" class="menu-movil" (click)="menuAbierto=!menuAbierto" [attr.aria-label]="menuAbierto ? 'Cerrar menú administrativo' : 'Abrir menú administrativo'" [attr.aria-expanded]="menuAbierto">☰</button>
+        <div><span class="superior-miga">Jardín Botánico de Teya / Administración</span><h1>{{tituloPagina}}</h1></div>
+      </div>
+      <div class="superior-derecha"><div class="usuario-avatar" aria-hidden="true">{{(perfil?.nombre || email || 'A').charAt(0).toUpperCase()}}</div><div class="usuario-info"><strong>{{perfil?.nombre || 'Personal autorizado'}}</strong><small>{{perfil?.rol || 'Administración'}}</small></div></div>
+    </header>
+    <div class="alerta" *ngIf="errorSesion" role="alert">{{errorSesion}}</div>
+    <main tabindex="-1" class="teya-modulo" id="contenido-principal"><router-outlet></router-outlet></main>
+  </div>
+</div>

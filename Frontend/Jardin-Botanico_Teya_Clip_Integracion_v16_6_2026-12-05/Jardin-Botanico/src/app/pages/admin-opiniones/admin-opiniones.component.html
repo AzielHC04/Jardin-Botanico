@@ -1,0 +1,37 @@
+<div class="opiniones-admin">
+  <header class="teya-page-hero teya-page-hero--compact">
+    <div class="teya-page-hero__content"><span class="teya-eyebrow">COMUNIDAD · MODERACIÓN</span><h2>Opiniones</h2><p>Revisa los comentarios de visitantes y decide cuáles se publicarán en las experiencias del jardín.</p></div>
+    <div class="teya-page-hero__action"><div class="teya-page-hero__mark" aria-hidden="true"><span class="teya-icon teya-icon--opiniones"></span></div></div>
+  </header>
+
+  <section class="op-stats" aria-label="Resumen de opiniones">
+    <article class="teya-card"><span>Total de opiniones</span><strong>{{opiniones.length}}</strong><small>Comentarios recibidos</small></article>
+    <article class="teya-card"><span>Pendientes</span><strong>{{pendientes}}</strong><small>Por revisar</small></article>
+    <article class="teya-card"><span>Aprobadas</span><strong>{{aprobadas}}</strong><small>Visibles al público</small></article>
+    <article class="teya-card"><span>Rechazadas</span><strong>{{rechazadas}}</strong><small>No publicadas</small></article>
+  </section>
+
+  <section class="op-panel teya-card" aria-label="Moderación de opiniones">
+    <div class="op-panel-head"><div><span class="teya-eyebrow">BANDEJA DE COMUNIDAD</span><h3>Gestión de opiniones</h3><p>Las opiniones nuevas no se publican hasta recibir aprobación.</p></div><span class="op-resultados">{{filtradas.length}} resultados</span></div>
+    <div class="op-filtros" role="group" aria-label="Filtrar opiniones por estado">
+      <button type="button" [class.activo]="filtro==='todas'" [attr.aria-pressed]="filtro==='todas'" (click)="filtro='todas'">Todas</button>
+      <button type="button" [class.activo]="filtro==='pendiente'" [attr.aria-pressed]="filtro==='pendiente'" (click)="filtro='pendiente'">Pendientes</button>
+      <button type="button" [class.activo]="filtro==='aprobada'" [attr.aria-pressed]="filtro==='aprobada'" (click)="filtro='aprobada'">Aprobadas</button>
+      <button type="button" [class.activo]="filtro==='rechazada'" [attr.aria-pressed]="filtro==='rechazada'" (click)="filtro='rechazada'">Rechazadas</button>
+    </div>
+
+    <p *ngIf="error" class="op-mensaje op-error" role="alert">{{error}} <button type="button" (click)="cargar()">Reintentar</button></p>
+    <p *ngIf="mensaje" class="op-mensaje op-ok" role="status">{{mensaje}}</p>
+    <p *ngIf="cargando" class="op-vacio" role="status">Consultando opiniones…</p>
+    <p *ngIf="!cargando && !error && !filtradas.length" class="op-vacio">No hay opiniones que coincidan con este filtro.</p>
+
+    <div *ngIf="!cargando" class="op-lista">
+      <article class="op-item" *ngFor="let o of filtradas">
+        <div class="op-item-head"><div class="op-estrellas" [attr.aria-label]="'Calificación de '+o.estrellas+' de 5'"><span aria-hidden="true">{{'★'.repeat(o.estrellas)}}{{'☆'.repeat(5-o.estrellas)}}</span><small>{{o.estrellas}}/5</small></div><span class="op-estado" [class.aprobada]="o.estado==='aprobada'" [class.rechazada]="o.estado==='rechazada'">{{o.estado==='aprobada'?'Aprobada':o.estado==='rechazada'?'Rechazada':'Pendiente'}}</span></div>
+        <p class="op-comentario">{{o.comentario}}</p>
+        <div class="op-meta"><span>{{o.created_at | date:'dd/MM/yyyy · HH:mm'}}</span><span class="op-experiencia"><strong>Experiencia:</strong> {{nombreExperiencia(o)}}</span></div>
+        <div class="op-acciones"><button type="button" class="op-aprobar" (click)="decidir(o,'aprobada')" [disabled]="ocupado || o.estado==='aprobada'">{{o.estado==='aprobada'?'Aprobada':'Aprobar opinión'}}</button><button type="button" class="op-rechazar" (click)="decidir(o,'rechazada')" [disabled]="ocupado || o.estado==='rechazada'">{{o.estado==='rechazada'?'Rechazada':'Rechazar opinión'}}</button></div>
+      </article>
+    </div>
+  </section>
+</div>

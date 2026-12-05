@@ -1,0 +1,17 @@
+<main class="portal-cliente comprobante-teya">
+ <div class="ticket-navegacion no-print"><a routerLink="/mi-cuenta">← Mi cuenta</a><a routerLink="/eventos">Explorar eventos ↗</a></div>
+ <p *ngIf="cargando" role="status">Cargando comprobante…</p><p *ngIf="error" class="ticket-alerta" role="alert">{{error}}</p>
+ <article *ngIf="ticket as t" class="ticket-documento">
+  <div class="ticket-cabecera"><span class="ticket-etiqueta">JARDÍN BOTÁNICO DE TEYA · COMPROBANTE</span><h1>{{t.estado==='confirmada' ? 'Tu reserva' : 'Solicitud de reserva'}}</h1><p>Conserva este folio para dar seguimiento a tu visita.</p></div>
+  <div class="ticket-cuerpo"><div class="ticket-folio"><span>FOLIO DE REFERENCIA</span><strong>{{t.folio}}</strong></div><h2>{{t.evento}}</h2>
+   <div class="ticket-datos"><div><span>Fecha de actividad</span><strong>{{fechaLegible}}</strong></div><div><span>Nombre del visitante</span><strong>{{t.nombre}}</strong></div><div><span>Número de personas</span><strong>{{t.personas}}</strong></div><div><span>Importe registrado</span><strong>{{totalLegible}}</strong></div></div>
+   <div class="ticket-estados"><div><span>Reserva</span><strong>{{t.estado | titlecase}}</strong></div><div><span>Pago</span><strong>{{t.estado_pago==='no_requerido'?'No requerido':(t.estado_pago | titlecase)}}</strong></div></div>
+   <div *ngIf="qrImage" class="ticket-qr"><img [src]="qrImage" alt="Código QR personal para acceso" width="240" height="240"><strong>Acceso habilitado</strong><p>Presenta este código de un solo uso en la entrada. No lo compartas con otras personas.</p><div class="ticket-token"><span>CÓDIGO DE ACCESO · 48 CARACTERES</span><code>{{t.token_qr}}</code><button class="no-print" type="button" (click)="copiarToken()">{{copiadoToken?'Código copiado ✓':'Copiar código de acceso'}}</button></div><small class="ticket-token-nota">Si no es posible escanear el QR, el personal autorizado puede introducir este código manualmente. Ambos permiten validar el mismo acceso una sola vez.</small></div>
+   <div *ngIf="!qrImage" class="ticket-pendiente"><strong>Entrada QR todavía no emitida</strong><p>Este documento acredita la recepción de tu solicitud; no autoriza el ingreso hasta que se confirme la reserva y, cuando corresponda, el pago.</p></div>
+   <p *ngIf="t.expira_en && t.estado_pago==='pendiente'" class="ticket-plazo">Plazo de pago: {{t.expira_en | date:'medium':'':'es-MX'}}</p>
+  </div>
+  <div class="ticket-acciones no-print"><button type="button" (click)="copiarEnlace()">Copiar enlace privado</button><button type="button" (click)="imprimir()">Imprimir comprobante</button><button type="button" *ngIf="clipDisponible && t.estado_pago==='pendiente' && pagoEnPlazo" [disabled]="pagando" (click)="iniciarPago()">{{pagando?'Abriendo Clip…':'Pagar con Clip'}}</button><button type="button" *ngIf="clipDisponible && t.estado_pago==='pendiente'" [disabled]="verificandoPago" (click)="verificarPago()">{{verificandoPago?'Verificando…':'Verificar pago'}}</button></div>
+  <p class="ticket-ayuda no-print" *ngIf="t.estado_pago==='pendiente' && !clipDisponible">El pago digital todavía no está habilitado. Consulta al jardín para conocer los siguientes pasos.</p>
+  <div class="ticket-pie">Jardín Botánico de Teya · Documento de consulta personal</div>
+ </article>
+</main>

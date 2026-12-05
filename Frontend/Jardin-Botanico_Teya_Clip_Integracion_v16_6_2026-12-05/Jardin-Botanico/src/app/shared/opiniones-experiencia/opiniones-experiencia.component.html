@@ -1,0 +1,48 @@
+<section class="teya-opiniones" aria-labelledby="opiniones-titulo">
+  <div class="opiniones-encabezado">
+    <span class="opiniones-etiqueta">VOCES DE NUESTROS VISITANTES</span>
+    <h2 id="opiniones-titulo">Opiniones de visitantes</h2>
+    <p class="opiniones-vacio" *ngIf="!opiniones.length">Todavía no hay opiniones publicadas. Nos encantará conocer tu experiencia.</p>
+  </div>
+
+  <div class="opiniones-lista" *ngIf="opiniones.length">
+    <article *ngFor="let o of opiniones">
+      <span class="opinion-estrellas" [attr.aria-label]="o.estrellas + ' de 5 estrellas'">{{ '★'.repeat(o.estrellas) }}{{ '☆'.repeat(5 - o.estrellas) }}</span>
+      <p>{{ o.comentario }}</p>
+      <small>{{ o.created_at | date:'mediumDate' }}</small>
+    </article>
+  </div>
+
+  <div class="opiniones-formulario">
+    <h3>Comparte tu experiencia</h3>
+    <p class="formulario-introduccion">Tu visita y tus sugerencias nos ayudan a mejorar. Todas las opiniones respetuosas son bienvenidas, incluidas las críticas.</p>
+    <a *ngIf="!logueado" routerLink="/cuenta" class="opiniones-acceso">Inicia sesión para compartir tu opinión →</a>
+
+    <form *ngIf="logueado" (ngSubmit)="publicar()" #opinionForm="ngForm">
+      <div class="opiniones-campo">
+        <label for="calificacion-experiencia">Calificación</label>
+        <select id="calificacion-experiencia" [(ngModel)]="estrellas" name="estrellas" required>
+          <option [ngValue]="5">★★★★★ — Excelente</option>
+          <option [ngValue]="4">★★★★☆ — Muy buena</option>
+          <option [ngValue]="3">★★★☆☆ — Buena</option>
+          <option [ngValue]="2">★★☆☆☆ — Regular</option>
+          <option [ngValue]="1">★☆☆☆☆ — Mejorable</option>
+        </select>
+      </div>
+      <div class="opiniones-campo">
+        <label for="comentario-experiencia">Tu opinión</label>
+        <textarea id="comentario-experiencia" [(ngModel)]="comentario" name="comentario" required minlength="5" maxlength="1000" rows="5" [disabled]="ocupado" aria-describedby="opinion-contador opinion-normas opinion-ayuda" placeholder="Cuéntanos cómo fue tu visita. ¿Qué disfrutaste? ¿Qué podríamos mejorar?"></textarea>
+        <p class="opinion-sugerencia" id="opinion-ayuda">Tu opinión puede ser breve. Si lo deseas, comparte más detalles para ayudar a otros visitantes.</p>
+        <div id="opinion-contador" class="opinion-contador" [class.opinion-contador--limite]="comentario.length >= 950">{{ comentario.length }} / 1000 caracteres</div>
+      </div>
+      <div class="opiniones-normas" id="opinion-normas">
+        <strong>Un espacio de opiniones respetuoso</strong>
+        <p>Revisamos los comentarios antes de publicarlos para evitar insultos, discriminación, amenazas, spam y datos personales de terceros. Las críticas negativas y las sugerencias de mejora son bienvenidas cuando respetan estas normas.</p>
+      </div>
+      <button type="submit" [disabled]="ocupado || opinionForm.invalid || comentario.trim().length < 5 || comentario.length > 1000">{{ ocupado ? 'Enviando opinión…' : 'Publicar opinión' }}</button>
+      <p *ngIf="comentario.trim().length > 0 && comentario.trim().length < 5" class="opinion-validacion" role="status">Escribe al menos 5 caracteres para publicar tu opinión.</p>
+    </form>
+    <p class="opiniones-alerta opiniones-error" *ngIf="error" role="alert">{{ error }}</p>
+    <p class="opiniones-alerta opiniones-exito" *ngIf="mensaje" role="status">{{ mensaje }}</p>
+  </div>
+</section>

@@ -1,0 +1,1383 @@
+:host {
+  --bg-surface: #fcfbf7;
+
+  --color-primary: #0b2b22;
+  --color-primary-light: #164e3f;
+
+  --color-accent: #c99d66;
+  --color-accent-soft: #fbf5ed;
+
+  --color-text-main: #2c3531;
+  --color-text-muted: #64748b;
+
+  --color-border: #e8eae6;
+
+  display: block;
+
+  background-color: var(--bg-surface);
+}
+
+
+/* =========================================================
+   CONTENEDOR GENERAL
+   ========================================================= */
+
+.home-container {
+  width: 100%;
+  max-width: 1180px;
+
+  margin: 0 auto;
+
+  padding:
+    40px
+    20px
+    80px;
+
+  font-family:
+    'Plus Jakarta Sans',
+    sans-serif;
+
+  color: var(--color-text-main);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero-banner {
+  position: relative;
+
+  width: 100%;
+  height: 460px;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  background-color: var(--color-primary);
+
+  box-shadow:
+    0 25px 50px -12px
+    rgba(11, 43, 34, 0.20);
+}
+
+
+.banner-img {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  inset: 0;
+
+  animation:
+    heroFade
+    0.8s
+    ease;
+}
+
+
+@keyframes heroFade {
+
+  from {
+    opacity: 0.85;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+
+.banner-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  padding: 48px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11, 43, 34, 0.08) 0%,
+      rgba(11, 43, 34, 0.25) 35%,
+      rgba(11, 43, 34, 0.92) 100%
+    );
+}
+
+
+.hero-tag {
+  align-self: flex-start;
+
+  padding:
+    7px
+    16px;
+
+  margin-bottom: 14px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.25);
+
+  border-radius: 30px;
+
+  background:
+    rgba(255, 255, 255, 0.14);
+
+  backdrop-filter: blur(12px);
+
+  -webkit-backdrop-filter: blur(12px);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+
+.banner-overlay h1 {
+  max-width: 720px;
+
+  margin:
+    0
+    0
+    12px;
+
+  font-family:
+    'Playfair Display',
+    serif;
+
+  font-size:
+    clamp(
+      2.5rem,
+      5vw,
+      4rem
+    );
+
+  line-height: 1.05;
+}
+
+
+.banner-overlay p {
+  max-width: 650px;
+
+  margin: 0;
+
+  font-size: 1.05rem;
+
+  line-height: 1.65;
+
+  opacity: 0.92;
+}
+
+
+.hero-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 28px;
+}
+
+
+.btn-primary,
+.btn-secondary-light {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    12px
+    22px;
+
+  border-radius: 12px;
+
+  font-size: 0.84rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+.btn-primary {
+  color: var(--color-primary);
+
+  background: #ffffff;
+
+  border:
+    1px solid
+    #ffffff;
+}
+
+
+.btn-primary:hover {
+  transform:
+    translateY(-2px);
+
+  background:
+    var(--color-accent-soft);
+}
+
+
+.btn-secondary-light {
+  color: #ffffff;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.45);
+}
+
+
+.btn-secondary-light:hover {
+  transform:
+    translateY(-2px);
+
+  background:
+    rgba(255, 255, 255, 0.16);
+}
+
+
+/* =========================================================
+   ELEMENTOS GENERALES
+   ========================================================= */
+
+.content-section {
+  margin-top: 90px;
+}
+
+
+.section-header {
+  max-width: 680px;
+
+  margin:
+    0
+    auto
+    36px;
+
+  text-align: center;
+}
+
+
+.subheading {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color:
+    var(--color-accent);
+
+  font-size: 0.76rem;
+  font-weight: 700;
+
+  letter-spacing: 2.4px;
+}
+
+
+.section-header h2,
+.section-header-inline h2,
+.garden-content h2,
+.visit-content h2 {
+  font-family:
+    'Playfair Display',
+    serif;
+
+  color:
+    var(--color-primary);
+}
+
+
+.section-header h2 {
+  margin:
+    0
+    0
+    14px;
+
+  font-size: 2.4rem;
+}
+
+
+.header-divider,
+.section-divider {
+  width: 50px;
+  height: 3px;
+
+  background-color:
+    var(--color-accent);
+}
+
+
+.header-divider {
+  margin:
+    0
+    auto;
+}
+
+
+.section-divider {
+  margin:
+    18px
+    0
+    24px;
+}
+
+
+.section-description {
+  max-width: 600px;
+
+  margin:
+    20px
+    auto
+    0;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 0.94rem;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   INTRODUCCIÓN AL JARDÍN
+   ========================================================= */
+
+.garden-intro {
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    1fr;
+
+  gap: 64px;
+
+  align-items: center;
+
+  margin-top: 90px;
+}
+
+
+.garden-image {
+  position: relative;
+
+  height: 440px;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 45px
+    rgba(11, 43, 34, 0.10);
+}
+
+
+.garden-image::after {
+  content: '';
+
+  position: absolute;
+
+  inset: 16px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.45);
+
+  border-radius: 16px;
+
+  pointer-events: none;
+}
+
+
+.garden-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform
+    0.8s
+    ease;
+}
+
+
+.garden-image:hover img {
+  transform:
+    scale(1.04);
+}
+
+
+.garden-content {
+  max-width: 520px;
+}
+
+
+.garden-content h2 {
+  margin: 0;
+
+  font-size:
+    clamp(
+      2rem,
+      4vw,
+      3rem
+    );
+
+  line-height: 1.15;
+}
+
+
+.garden-content p {
+  margin:
+    0
+    0
+    16px;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 0.95rem;
+
+  line-height: 1.8;
+}
+
+
+.text-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 10px;
+
+  color:
+    var(--color-primary);
+
+  font-size: 0.86rem;
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+
+.text-link span {
+  color:
+    var(--color-accent);
+
+  transition:
+    transform
+    0.25s
+    ease;
+}
+
+
+.text-link:hover span {
+  transform:
+    translateX(5px);
+}
+
+
+/* =========================================================
+   EXPERIENCIAS
+   ========================================================= */
+
+.experiences-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 24px;
+}
+
+
+.experience-card {
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius: 20px;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+
+.experience-card:hover {
+  transform:
+    translateY(-6px);
+
+  border-color:
+    var(--color-accent);
+
+  box-shadow:
+    0 18px 40px
+    rgba(11, 43, 34, 0.10);
+}
+
+
+.experience-image {
+  height: 220px;
+
+  overflow: hidden;
+}
+
+
+.experience-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform
+    0.7s
+    ease;
+}
+
+
+.experience-card:hover
+.experience-image img {
+  transform:
+    scale(1.06);
+}
+
+
+.experience-content {
+  position: relative;
+
+  padding: 24px;
+}
+
+
+.card-number {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color:
+    var(--color-accent);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+}
+
+
+.experience-content h3 {
+  margin:
+    0
+    0
+    10px;
+
+  color:
+    var(--color-primary);
+
+  font-family:
+    'Playfair Display',
+    serif;
+
+  font-size: 1.4rem;
+}
+
+
+.experience-content p {
+  min-height: 68px;
+
+  margin:
+    0
+    0
+    20px;
+
+  color:
+    var(--color-text-muted);
+
+  font-size: 0.86rem;
+
+  line-height: 1.65;
+}
+
+
+.card-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color:
+    var(--color-primary);
+
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+
+.card-link span {
+  color:
+    var(--color-accent);
+
+  transition:
+    transform
+    0.25s
+    ease;
+}
+
+
+.card-link:hover span {
+  transform:
+    translateX(5px);
+}
+
+
+.section-action {
+  display: flex;
+
+  justify-content: center;
+
+  margin-top: 32px;
+}
+
+
+.btn-outline {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    11px
+    22px;
+
+  border:
+    1.5px solid
+    var(--color-primary);
+
+  border-radius: 12px;
+
+  color:
+    var(--color-primary);
+
+  background:
+    transparent;
+
+  font-size: 0.84rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    all
+    0.25s
+    ease;
+}
+
+
+.btn-outline:hover {
+  color: #ffffff;
+
+  background:
+    var(--color-primary);
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =========================================================
+   EVENTOS DESTACADOS
+   ========================================================= */
+
+.events-preview {
+  padding-top: 48px;
+
+  border-top:
+    1px solid
+    var(--color-border);
+}
+
+
+.section-header-inline {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content:
+    space-between;
+
+  gap: 30px;
+
+  margin-bottom: 30px;
+}
+
+
+.section-header-inline h2 {
+  margin: 0;
+
+  font-size: 2.3rem;
+}
+
+
+.desktop-link {
+  margin-bottom: 5px;
+}
+
+
+/*
+ * Utilizamos Flex en lugar del grid anterior.
+ *
+ * La razón es importante:
+ *
+ * 3 eventos → tres tarjetas alineadas.
+ * 2 eventos → mantienen un ancho razonable.
+ * 1 evento  → no ocupa toda la pantalla.
+ *
+ * El componente app-evento-card controla
+ * la presentación interna.
+ */
+
+.featured-events-grid {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items:
+    flex-start;
+
+  gap: 24px;
+
+  width: 100%;
+}
+
+
+/*
+ * Escritorio:
+ * máximo tres tarjetas por fila.
+ */
+
+.featured-events-grid
+app-evento-card {
+  flex:
+    1
+    1
+    300px;
+
+  width: 100%;
+
+  max-width:
+    calc(
+      (100% - 48px)
+      / 3
+    );
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   SIN EVENTOS
+   ========================================================= */
+
+.home-no-events {
+  padding:
+    35px
+    25px;
+
+  border:
+    1px dashed
+    var(--color-border);
+
+  border-radius: 18px;
+
+  color:
+    var(--color-text-muted);
+
+  background:
+    #ffffff;
+
+  text-align: center;
+}
+
+
+.home-no-events p {
+  margin: 0;
+
+  font-size: 0.88rem;
+
+  line-height: 1.6;
+}
+
+
+.mobile-events-link {
+  display: none;
+}
+
+
+/* =========================================================
+   VISÍTANOS
+   ========================================================= */
+
+.visit-section {
+  display: flex;
+
+  align-items: center;
+
+  justify-content:
+    space-between;
+
+  gap: 40px;
+
+  margin-top: 90px;
+
+  padding:
+    46px
+    50px;
+
+  border-radius: 24px;
+
+  color: #ffffff;
+
+  background:
+    var(--color-primary);
+
+  box-shadow:
+    0 18px 40px
+    rgba(11, 43, 34, 0.16);
+}
+
+
+.visit-eyebrow {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color:
+    var(--color-accent);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+.visit-content h2 {
+  margin:
+    0
+    0
+    14px;
+
+  color: #ffffff;
+
+  font-size: 2.3rem;
+}
+
+
+.visit-content p {
+  margin:
+    0
+    0
+    5px;
+
+  font-weight: 600;
+}
+
+
+.visit-content address {
+  margin: 0;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.75
+    );
+
+  font-size: 0.87rem;
+
+  font-style: normal;
+
+  line-height: 1.6;
+}
+
+
+.visit-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+
+.btn-visit-primary,
+.btn-visit-secondary {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    11px
+    20px;
+
+  border-radius: 11px;
+
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    all
+    0.25s
+    ease;
+}
+
+
+.btn-visit-primary {
+  color:
+    var(--color-primary);
+
+  background:
+    #ffffff;
+
+  border:
+    1px solid
+    #ffffff;
+}
+
+
+.btn-visit-secondary {
+  color: #ffffff;
+
+  background:
+    transparent;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.45);
+}
+
+
+.btn-visit-primary:hover,
+.btn-visit-secondary:hover {
+  transform:
+    translateY(-2px);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .garden-intro {
+    grid-template-columns: 1fr;
+
+    gap: 36px;
+  }
+
+
+  .garden-image {
+    height: 360px;
+  }
+
+
+  .garden-content {
+    max-width: none;
+  }
+
+
+  .experiences-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+
+  .experience-card:last-child {
+    grid-column:
+      1 / -1;
+  }
+
+
+  /*
+   * Eventos:
+   * máximo dos tarjetas por fila.
+   */
+
+  .featured-events-grid
+  app-evento-card {
+    flex-basis:
+      calc(
+        50% - 12px
+      );
+
+    max-width:
+      calc(
+        50% - 12px
+      );
+  }
+
+
+  .visit-section {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+  }
+
+}
+
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+  .home-container {
+    padding:
+      20px
+      14px
+      60px;
+  }
+
+
+  /* HERO */
+
+  .hero-banner {
+    height: 480px;
+
+    border-radius: 18px;
+  }
+
+
+  .banner-overlay {
+    padding: 26px;
+  }
+
+
+  .banner-overlay h1 {
+    font-size: 2.5rem;
+  }
+
+
+  .banner-overlay p {
+    font-size: 0.92rem;
+  }
+
+
+  .hero-actions {
+    width: 100%;
+  }
+
+
+  .btn-primary,
+  .btn-secondary-light {
+    flex: 1;
+
+    min-width: 140px;
+  }
+
+
+  /* ESPACIADOS */
+
+  .garden-intro,
+  .content-section,
+  .visit-section {
+    margin-top: 65px;
+  }
+
+
+  /* JARDÍN */
+
+  .garden-image {
+    height: 300px;
+
+    border-radius: 18px;
+  }
+
+
+  .garden-content h2,
+  .section-header h2,
+  .section-header-inline h2,
+  .visit-content h2 {
+    font-size: 2rem;
+  }
+
+
+  /* EXPERIENCIAS */
+
+  .experiences-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .experience-card:last-child {
+    grid-column:
+      auto;
+  }
+
+
+  .experience-content p {
+    min-height: auto;
+  }
+
+
+  /* EVENTOS */
+
+  .section-header-inline {
+    align-items:
+      flex-start;
+  }
+
+
+  .desktop-link {
+    display: none;
+  }
+
+
+  .featured-events-grid {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+  }
+
+
+  .featured-events-grid
+  app-evento-card {
+    flex:
+      none;
+
+    width: 100%;
+
+    max-width: 100%;
+  }
+
+
+  .mobile-events-link {
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 28px;
+  }
+
+
+  /* VISÍTANOS */
+
+  .visit-section {
+    padding:
+      34px
+      26px;
+
+    border-radius: 18px;
+  }
+
+
+  .visit-actions {
+    width: 100%;
+  }
+
+
+  .btn-visit-primary,
+  .btn-visit-secondary {
+    flex: 1;
+  }
+
+}
+
+
+/* =========================================================
+   MÓVILES PEQUEÑOS
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .home-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+
+  .banner-overlay {
+    padding:
+      24px
+      20px;
+  }
+
+
+  .banner-overlay h1 {
+    font-size: 2.25rem;
+  }
+
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+
+  .btn-primary,
+  .btn-secondary-light {
+    width: 100%;
+
+    flex: none;
+  }
+
+
+  .garden-image {
+    height: 270px;
+  }
+
+
+  .visit-actions {
+    flex-direction: column;
+  }
+
+
+  .btn-visit-primary,
+  .btn-visit-secondary {
+    width: 100%;
+
+    flex: none;
+  }
+
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:
+      auto !important;
+
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.01ms !important;
+  }
+
+}
+
+/* Home pública Teya · diseño editorial, movimiento moderado y navegación controlada */
+:host{--color-text-muted:#586d63}
+.home-container{max-width:1320px;padding:28px clamp(16px,3vw,38px) 80px;font-family:'Nunito Sans',sans-serif}
+.hero-banner{height:clamp(470px,52vw,610px);border-radius:26px;box-shadow:0 18px 44px rgba(11,43,34,.13)}
+.banner-overlay{padding:clamp(26px,5vw,70px);padding-bottom:clamp(64px,7vw,88px);background:linear-gradient(90deg,rgba(6,29,22,.89),rgba(6,29,22,.39) 75%),linear-gradient(0deg,rgba(6,29,22,.38),transparent 65%)}
+.hero-tag{font-size:.76rem;letter-spacing:.13em;color:#f2dbbd;border-color:#ffffff4a}
+.banner-overlay h1{max-width:790px;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.12}
+.banner-overlay p{max-width:680px;font-size:clamp(1rem,1.6vw,1.13rem);line-height:1.7;opacity:1}
+.btn-primary,.btn-secondary-light{font-family:'Nunito Sans',sans-serif;font-size:.96rem;min-height:48px;padding:12px 23px}
+.hero-pagination{position:absolute;bottom:16px;left:clamp(24px,5vw,70px);z-index:2;display:flex;gap:9px;align-items:center}
+.hero-pagination button{display:grid;place-items:center;width:35px;height:35px;background:transparent;border:1px solid transparent;border-radius:50%;cursor:pointer}
+.hero-pagination button:hover,.hero-pagination button:focus-visible{border-color:#ffffff9a}
+.hero-pagination button:focus-visible{outline:3px solid #dbb078;outline-offset:2px}
+.hero-pagination-dot{width:9px;height:9px;background:#ffffff9c;border-radius:50%;transition:width .2s,background .2s}
+.hero-pagination .is-current .hero-pagination-dot{width:23px;border-radius:10px;background:#efd2a7}
+.garden-intro,.content-section{margin-top:80px}.garden-content h2,.section-header h2,.section-header-inline h2,.visit-content h2{line-height:1.25}.garden-content p,.section-description{font-size:1rem;line-height:1.75}
+.experience-card{transition:box-shadow .18s,border-color .18s,transform .18s}.experience-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(11,43,34,.09)}
+.experience-card .experience-image img{transition:none}.experience-card:hover .experience-image img{transform:none}
+.experience-content p{font-size:.95rem}.experience-content h3{font-size:1.5rem}.card-link,.text-link,.btn-outline{font-size:.95rem}
+:host a:focus-visible,:host button:focus-visible{outline:3px solid #c18e4d;outline-offset:4px}
+.visit-section{margin-top:80px;background:linear-gradient(100deg,#0b2b22,#1b4b36);box-shadow:0 15px 35px rgba(11,43,34,.11)}
+.visit-content address{font-size:.96rem;line-height:1.7;color:#e8f0ea}.btn-visit-primary,.btn-visit-secondary{font-size:.95rem;min-height:47px}
+@media(max-width:920px){.orientacion-grid{grid-template-columns:1fr 1fr}.orientacion-card:last-child{grid-column:1/-1}}
+@media(max-width:640px){.home-container{padding:14px 14px 60px}.hero-banner{height:550px;border-radius:20px}.banner-overlay{padding:26px 22px 72px;background:linear-gradient(0deg,rgba(6,29,22,.95),rgba(6,29,22,.34))}.banner-overlay h1{font-size:clamp(2.15rem,9vw,3rem)}.hero-pagination{left:18px;bottom:13px}.home-orientacion{margin-top:22px;padding:25px 18px}.orientacion-grid{grid-template-columns:1fr}.orientacion-card:last-child{grid-column:auto}.orientacion-card{padding:22px}.garden-intro,.content-section,.visit-section{margin-top:60px}.visit-section{padding:29px 23px}}
+@media(prefers-reduced-motion:reduce){.orientacion-card,.experience-card,.hero-pagination-dot{transition:none}.orientacion-card:hover,.experience-card:hover{transform:none}}
+
+
+/* Teya Home v8 · carrusel recuperado y fotografía homogénea */
+.home-container{max-width:1260px;padding-top:22px}
+.hero-banner{height:clamp(340px,34vw,445px);border-radius:22px;box-shadow:0 12px 32px rgba(11,43,34,.1)}
+.banner-img{opacity:0;z-index:0;filter:saturate(.86) contrast(.98);animation:none;transition:opacity .8s ease;object-position:center 52%}
+.banner-img--activa{opacity:1;z-index:1}
+.banner-overlay{z-index:2;justify-content:flex-end;padding:clamp(25px,4vw,47px);padding-bottom:72px;background:linear-gradient(90deg,rgba(8,33,25,.88) 0%,rgba(8,33,25,.58) 54%,rgba(8,33,25,.22) 100%),linear-gradient(0deg,rgba(8,33,25,.4),transparent 70%)}
+.banner-overlay h1{font-size:clamp(2.05rem,4vw,3.5rem);max-width:720px;line-height:1.13}
+.banner-overlay p{font-size:clamp(.95rem,1.35vw,1.05rem);max-width:600px;line-height:1.6}
+.hero-actions{margin-top:18px}
+.hero-controls{position:absolute;left:clamp(24px,4vw,47px);bottom:16px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(8,31,23,.38);border:1px solid #ffffff3a;border-radius:30px;padding:3px 8px;backdrop-filter:blur(8px)}
+.hero-control-arrow,.hero-playback{min-height:37px;border:0;background:transparent;color:white;cursor:pointer;font-family:'Nunito Sans',sans-serif}
+.hero-control-arrow{width:37px;border-radius:50%;font-size:28px;line-height:1}
+.hero-playback{font-size:12px;font-weight:800;padding:0 12px;border-left:1px solid #ffffff35}
+.hero-control-arrow:hover,.hero-playback:hover{background:#ffffff22}
+.hero-pagination{position:static;display:flex;align-items:center;gap:1px}
+.hero-pagination button{width:31px;height:35px}
+.hero-pagination-dot{background:#ffffffac}
+.hero-pagination .is-current .hero-pagination-dot{background:#efd2a7}
+/* Misma temperatura, bordes y ritmo en la introducción y las tarjetas */
+.home-orientacion{margin-top:26px;background:#f7f7f1;border-color:#e6e8df;border-radius:22px}
+.garden-intro{margin-top:65px;gap:clamp(28px,4vw,55px)}
+.garden-image{height:340px;border-radius:20px;box-shadow:0 12px 32px rgba(11,43,34,.09)}
+.garden-image img{filter:saturate(.86) contrast(.98);transition:none}
+.garden-image:hover img{transform:none}
+.garden-image::after{border-color:rgba(255,255,255,.3)}
+.experience-image img{filter:saturate(.88) contrast(.98)}
+.experience-card,.orientacion-card{border-radius:18px}
+.content-section{margin-top:70px}
+.visit-section{margin-top:70px;border-radius:22px}
+@media(max-width:900px){.hero-banner{height:400px}.banner-overlay{background:linear-gradient(90deg,rgba(8,33,25,.85),rgba(8,33,25,.3))}.garden-image{height:330px}}
+@media(max-width:640px){
+  .hero-banner{height:clamp(370px,85vw,445px);border-radius:19px}
+  .banner-overlay{padding:22px 20px 82px;background:linear-gradient(0deg,rgba(8,33,25,.92),rgba(8,33,25,.35) 95%)}
+  .banner-overlay h1{font-size:clamp(2rem,8vw,2.6rem)}
+  .banner-overlay p{font-size:.92rem;line-height:1.5}
+  .hero-actions{gap:8px;margin-top:14px}
+  .btn-primary,.btn-secondary-light{min-height:44px;padding:9px 14px;font-size:.85rem}
+  .hero-controls{left:14px;right:auto;bottom:12px}
+  .hero-control-arrow{width:33px}
+  .hero-playback{font-size:11px;padding-inline:8px}
+  .home-orientacion{margin-top:20px}
+  .garden-intro,.content-section,.visit-section{margin-top:52px}
+  .garden-image{height:265px}
+}
+@media(prefers-reduced-motion:reduce){.banner-img{transition:none!important}}

@@ -1,0 +1,54 @@
+<main class="legal-pagina" [class.legal-dialogo-contenido]="dentroDeDialogo">
+  <div class="legal-contenedor">
+    <a *ngIf="!dentroDeDialogo" class="legal-regreso" routerLink="/home">← Volver al inicio</a>
+    <nav *ngIf="!dentroDeDialogo" class="legal-navegacion" aria-label="Cambiar documento legal">
+      <a routerLink="/legal/terminos" routerLinkActive="actual" [routerLinkActiveOptions]="{exact:true}">Términos y condiciones</a>
+      <a routerLink="/legal/privacidad" routerLinkActive="actual" [routerLinkActiveOptions]="{exact:true}">Aviso de privacidad</a>
+      <a routerLink="/legal/cookies" routerLinkActive="actual" [routerLinkActiveOptions]="{exact:true}">Cookies</a>
+      <a routerLink="/legal/cancelaciones" routerLinkActive="actual" [routerLinkActiveOptions]="{exact:true}">Cancelaciones y reembolsos</a>
+    </nav>
+    <header class="legal-hero">
+      <span class="legal-kicker">JARDÍN BOTÁNICO DE TEYA · INFORMACIÓN PARA VISITANTES</span>
+      <h1 [ngSwitch]="tipo">
+        <ng-container *ngSwitchCase="'terminos'">Términos y condiciones</ng-container>
+        <ng-container *ngSwitchCase="'privacidad'">Aviso de privacidad</ng-container>
+        <ng-container *ngSwitchCase="'cookies'">Uso de cookies y tecnologías similares</ng-container>
+        <ng-container *ngSwitchCase="'cancelaciones'">Cancelaciones y reembolsos</ng-container>
+      </h1>
+      <p>Información de referencia para el uso del sitio y los servicios del jardín.</p>
+    </header>
+    <div class="legal-alerta" role="note"><strong>Documento base pendiente de validación empresarial.</strong> El responsable de Teya debe completar los datos de identificación y aprobar las condiciones específicas antes de activar cobros reales. Este texto no sustituye asesoría jurídica ni establece una política de reembolsos definitiva.</div>
+    <article class="legal-articulo" [ngSwitch]="tipo">
+      <ng-container *ngSwitchCase="'terminos'">
+        <h2>1. Alcance de la plataforma</h2><p>Este sitio ofrece información sobre el Jardín Botánico de Teya, experiencias, eventos, visitas escolares y, cuando se habiliten, servicios de reservación y pago.</p>
+        <h2>2. Registro y acceso</h2><p>El usuario deberá proporcionar información veraz y mantener la confidencialidad de sus credenciales. Las funciones administrativas están reservadas al personal autorizado.</p>
+        <h2>3. Reservaciones y disponibilidad</h2><p>La selección de una experiencia o el envío de una solicitud escolar no constituye por sí mismo una confirmación de visita. La disponibilidad y las condiciones aplicables deben mostrarse antes de confirmar una operación.</p>
+        <h2>4. Precio y cobro</h2><p>Cuando se habiliten los pagos, el importe total en pesos mexicanos y las condiciones de compra deberán mostrarse antes de realizar el cargo. Las operaciones se considerarán pagadas únicamente tras la confirmación del proveedor de pagos.</p>
+        <h2>5. Uso responsable</h2><p>Los visitantes deberán respetar las instalaciones, las indicaciones del personal y la protección de las colecciones botánicas.</p>
+        <h2>6. Cancelaciones</h2><p>Consulta la sección <a routerLink="/legal/cancelaciones">Cancelaciones y reembolsos</a>. Las reglas comerciales definitivas aún requieren aprobación de la empresa y no podrán limitar derechos irrenunciables del consumidor.</p>
+        <h2>7. Identidad del prestador y contacto</h2><p><strong>Pendiente de completar por la empresa:</strong> razón social o nombre del prestador, domicilio de atención, identificación fiscal cuando corresponda y canal formal de aclaraciones. Consulta <a routerLink="/contacto">Contacto</a> para los medios actualmente publicados.</p>
+      </ng-container>
+      <ng-container *ngSwitchCase="'privacidad'">
+        <h2>1. Responsable del tratamiento</h2><p>La entidad responsable deberá identificarse con su denominación legal, domicilio y datos de contacto. <strong>Pendiente de confirmación por la empresa.</strong></p>
+        <h2>2. Datos que utiliza la plataforma</h2><p>Dependiendo de la funcionalidad, se pueden tratar nombre, correo, información de contacto, información asociada con reservas y solicitudes escolares, datos de transacciones y documentos cargados por instituciones. El sitio no necesita almacenar números completos de tarjetas bancarias.</p>
+        <h2>3. Finalidades</h2><p>Administrar cuentas, permitir el acceso, recibir y dar seguimiento a solicitudes, gestionar reservas, comunicar estados de servicio, prevenir accesos indebidos y atender solicitudes relacionadas con el servicio. No se activarán mensajes promocionales sin el fundamento o consentimiento que corresponda.</p>
+        <h2>4. Prestadores tecnológicos y transferencias</h2><p>La plataforma utiliza proveedores de infraestructura y autenticación como Supabase. Si se habilitan pagos, estos serán procesados por Clip de acuerdo con el flujo técnico autorizado. La empresa debe completar y revisar las categorías de destinatarios y los supuestos de transferencia aplicables.</p>
+        <h2>5. Derechos y solicitudes</h2><p>Las personas titulares podrán solicitar información sobre el tratamiento y ejercer los derechos que correspondan, incluidos acceso, rectificación, cancelación y oposición (ARCO). <strong>La empresa debe designar el medio y procedimiento de atención</strong>; mientras tanto, consulta <a routerLink="/contacto">los canales de contacto publicados</a>.</p>
+        <h2>6. Conservación y seguridad</h2><p>La información debe conservarse sólo durante los plazos necesarios para las finalidades, obligaciones legales y eventuales responsabilidades. Los documentos escolares se almacenan con acceso privado y controles de autorización. La empresa deberá aprobar los plazos concretos de conservación y eliminación.</p>
+        <h2>7. Cookies y cambios</h2><p>Consulta el <a routerLink="/legal/cookies">aviso de cookies</a>. Las modificaciones relevantes del tratamiento deben comunicarse conforme a la legislación aplicable.</p>
+      </ng-container>
+      <ng-container *ngSwitchCase="'cookies'">
+        <h2>1. Tecnologías necesarias</h2><p>La autenticación y determinadas funciones de seguridad pueden emplear almacenamiento local del navegador y tecnologías semejantes para conservar una sesión. Si se bloquean, algunas funciones de la cuenta podrían dejar de estar disponibles.</p>
+        <h2>2. Medición y publicidad</h2><p>En la configuración base entregada no se ha incorporado expresamente un sistema propio de seguimiento publicitario. La empresa debe auditar servicios externos y confirmar qué cookies o identificadores instalan realmente antes de publicar un inventario definitivo.</p>
+        <h2>3. Control por el visitante</h2><p>Puedes revisar o eliminar cookies y datos de sitios desde la configuración de tu navegador. Cuando la empresa incorpore herramientas no esenciales que requieran consentimiento, deberá proporcionar controles específicos antes de utilizarlas.</p>
+        <h2>4. Actualización</h2><p>Este documento deberá revisarse si cambian los servicios de analítica, publicidad, mapas, contenidos incrustados o plataformas de pago.</p>
+      </ng-container>
+      <ng-container *ngSwitchCase="'cancelaciones'">
+        <h2>1. Condiciones pendientes de aprobación</h2><p>Los plazos, procedimientos, supuestos y medios de devolución <strong>no han sido establecidos todavía por la empresa</strong>. Por esa razón no se promete un plazo universal de cinco días ni se publica una condición restrictiva inventada.</p>
+        <h2>2. Solicitud de aclaración</h2><p>Para resolver una incidencia relativa a una reserva o pago, el visitante debe conservar su folio y acudir a los <a routerLink="/contacto">medios oficiales de contacto</a>. Nunca será necesario compartir contraseñas ni datos completos de la tarjeta para iniciar una aclaración.</p>
+        <h2>3. Derechos aplicables</h2><p>Las políticas empresariales deberán respetar las disposiciones de la Ley Federal de Protección al Consumidor y demás normas aplicables. Las condiciones relativas a cancelaciones por parte del jardín, cambios de fecha y servicios no prestados deben ser revisadas antes de habilitar la venta.</p>
+        <h2>4. Pendientes operativos</h2><p>La empresa debe confirmar los plazos de aviso, el canal responsable, el método de reintegro y las condiciones específicas de eventos, experiencias y anticipos de visitas escolares.</p>
+      </ng-container>
+    </article>
+  </div>
+</main>

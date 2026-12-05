@@ -1,0 +1,29 @@
+<div class="contenido-v4">
+  <header class="teya-page-hero">
+    <div class="teya-page-hero__content"><span class="teya-eyebrow">CONTENIDO · CATÁLOGO BOTÁNICO</span><h2>Fichas botánicas</h2><p>Publica fichas individuales de las especies del jardín. Cada ficha activa cuenta con una dirección estable para generar su código QR.</p></div>
+    <div class="teya-page-hero__mark" aria-hidden="true"><span class="teya-icon teya-icon--fichas"></span></div>
+  </header>
+  <section class="v4-introduccion teya-card"><div><span class="teya-eyebrow">GESTIÓN DE ESPECIES</span><h3>Catálogo de fichas</h3><p>Organiza la información, fotografía y disponibilidad de cada especie.</p></div><button type="button" class="teya-btn" (click)="editar()">+ Nueva ficha</button></section>
+  <p *ngIf="error" class="v4-notificacion v4-error" role="alert">{{error}}</p><p *ngIf="mensaje" class="v4-notificacion v4-exito" role="status">{{mensaje}}</p>
+  <section *ngIf="edicion.slug!==undefined" class="v4-panel teya-card" aria-label="Editor de fichas botánicas">
+    <div class="v4-panel-head"><span class="teya-eyebrow">EDITOR BOTÁNICO</span><h3>{{edicion.id?'Editar ficha':'Nueva ficha'}}</h3><p>Completa los datos que aparecerán en el catálogo público.</p></div>
+    <form (ngSubmit)="guardar()" class="v4-form">
+      <label><span class="v6-field-caption">Nombre común <span class="v6-required" aria-hidden="true">*</span></span><input name="comun" [(ngModel)]="edicion.nombre_comun" (change)="generarSlug()" required></label>
+      <label><span class="v6-field-caption">Nombre científico <span class="v6-required" aria-hidden="true">*</span></span><input name="cientifico" [(ngModel)]="edicion.nombre_cientifico" required></label>
+      <label><span class="v6-field-caption">Identificador URL <span class="v6-required" aria-hidden="true">*</span></span><input name="slug" [(ngModel)]="edicion.slug" [readOnly]="!!edicion.id" pattern="[a-z0-9]+(-[a-z0-9]+)*" required><small>Sin espacios. No se puede modificar después de guardar la ficha.</small></label>
+      <label>Familia botánica<input name="familia" [(ngModel)]="edicion.familia"></label>
+      <label class="v4-full">Descripción<textarea name="descripcion" [(ngModel)]="edicion.descripcion" rows="5"></textarea></label>
+      <label class="v4-full">Cuidados<textarea name="cuidados" [(ngModel)]="edicion.cuidados" rows="3"></textarea></label>
+      <label class="v4-full">Fotografía de la especie <small>JPG, PNG o WebP · Máximo 5 MB</small><input type="file" accept="image/*" (change)="seleccionarImagen($event)" aria-label="Seleccionar fotografía botánica"></label>
+      <div class="v4-full v4-preview" *ngIf="edicion.imagen_url"><img [src]="edicion.imagen_url" alt="Vista previa de la especie"></div>
+      <p class="v4-full v4-ayuda" *ngIf="subiendoImagen">Subiendo imagen…</p>
+      <label class="v4-full v4-check"><input type="checkbox" name="activa" [(ngModel)]="edicion.activa"> Publicada y visible al público</label>
+      <div class="v4-full v4-actions"><button type="submit" class="teya-btn" [disabled]="ocupado||subiendoImagen">{{ocupado?'Guardando…':'Guardar ficha'}}</button></div>
+    </form>
+  </section>
+  <section class="v4-panel teya-card"><div class="v4-panel-head"><span class="teya-eyebrow">REGISTRO BOTÁNICO</span><h3>Fichas registradas</h3><p>Consulta y administra las fichas creadas.</p></div>
+    <p class="v4-vacio" *ngIf="!fichas.length">Todavía no hay fichas registradas.</p>
+    <div class="v4-list"><article *ngFor="let f of fichas" class="v4-item"><div class="v4-item-image"><img *ngIf="f.imagen_url" [src]="f.imagen_url" [alt]="f.nombre_comun"><span *ngIf="!f.imagen_url" class="teya-icon teya-icon--jardin" aria-hidden="true"></span></div><div class="v4-item-info"><strong>{{f.nombre_comun}}</strong><em>{{f.nombre_cientifico}}</em><small>/flora/{{f.slug}}</small><span class="v4-state" [class.is-active]="f.activa">{{f.activa?'Publicada':'No publicada'}}</span></div><div class="v4-item-actions"><button type="button" (click)="editar(f)">Editar</button><button type="button" (click)="mostrarQr(f)" [disabled]="!f.activa">Ver QR</button><button type="button" class="v4-danger" (click)="eliminar(f)">Eliminar</button></div></article></div>
+  </section>
+  <section *ngIf="qr" class="v4-panel teya-card v4-qr"><div class="v4-panel-head"><span class="teya-eyebrow">IDENTIFICACIÓN BOTÁNICA</span><h3>QR de {{edicion.nombre_comun}}</h3></div><img [src]="qr" alt="Código QR botánico" width="300" height="300"><p>Usa el dominio definitivo antes de imprimir las placas.</p><button type="button" class="teya-btn" (click)="descargarQr()">Descargar PNG</button></section>
+</div>

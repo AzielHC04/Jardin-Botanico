@@ -1,0 +1,40 @@
+<div class="flora-catalogo">
+  <header class="flora-hero">
+    <div class="flora-hero__foto" aria-hidden="true"></div>
+    <div class="flora-hero__contenido">
+      <span class="eyebrow">PATRIMONIO BOTÁNICO · TEYA</span>
+      <h1>Catálogo de flora</h1>
+      <p>Conoce las especies documentadas en el Jardín Botánico de Teya y consulta sus características, cuidados e información de conservación.</p>
+      <a routerLink="/jardin" class="hero-link">Conoce el jardín <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <section class="catalogo-seccion" aria-labelledby="flora-listado-titulo">
+    <div class="seccion-intro">
+      <div><span class="eyebrow">EXPLORA Y APRENDE</span><h2 id="flora-listado-titulo">Especies del jardín</h2><p>Busca por nombre común, nombre científico o familia botánica.</p></div>
+      <span *ngIf="!cargando && !error" class="total">{{fichas.length}} {{fichas.length===1?'especie documentada':'especies documentadas'}}</span>
+    </div>
+
+    <div class="explorador" *ngIf="!cargando && !error && fichas.length">
+      <div class="campo-busqueda"><label for="buscar-flora">Buscar una especie</label><input id="buscar-flora" type="search" [(ngModel)]="busqueda" placeholder="Ej. ceiba, nombre científico o familia" autocomplete="off"></div>
+      <div class="campo-familia"><label for="filtrar-familia">Familia botánica</label><select id="filtrar-familia" [(ngModel)]="familia"><option value="">Todas las familias</option><option *ngFor="let nombre of familias" [value]="nombre">{{nombre}}</option></select></div>
+      <button *ngIf="busqueda || familia" type="button" class="limpiar" (click)="limpiar()">Limpiar filtros</button>
+    </div>
+
+    <div class="estado-panel" *ngIf="cargando" role="status">Consultando el catálogo botánico…</div>
+    <div class="estado-panel estado-error" *ngIf="!cargando && error" role="alert"><h3>No pudimos cargar el catálogo</h3><p>{{error}}</p><button type="button" (click)="cargar()">Intentar nuevamente</button></div>
+    <div class="estado-panel" *ngIf="!cargando && !error && !fichas.length"><h3>Próximamente, nuevas especies</h3><p>Estamos preparando las fichas del catálogo. Puedes explorar mientras tanto las colecciones del jardín.</p><a routerLink="/jardin">Explorar el jardín →</a></div>
+    <div class="estado-panel" *ngIf="!cargando && !error && fichas.length && !filtradas.length"><h3>No encontramos coincidencias</h3><p>Prueba con otro nombre o selecciona una familia diferente.</p><button type="button" (click)="limpiar()">Mostrar todas las especies</button></div>
+
+    <div class="flora-grid" *ngIf="!cargando && !error && filtradas.length">
+      <article class="flora-card" *ngFor="let f of filtradas">
+        <a class="flora-foto" [routerLink]="['/flora', f.slug]" [attr.aria-label]="'Ver ficha de ' + f.nombre_comun">
+          <img *ngIf="f.imagen_url" [src]="f.imagen_url" [alt]="'Fotografía de ' + f.nombre_comun" loading="lazy">
+          <div *ngIf="!f.imagen_url" class="sin-foto" aria-hidden="true"><span class="hoja">❧</span><span>JARDÍN BOTÁNICO DE TEYA</span></div>
+        </a>
+        <div class="flora-card__texto"><span class="familia" *ngIf="f.familia">{{f.familia}}</span><h3><a [routerLink]="['/flora', f.slug]">{{f.nombre_comun}}</a></h3><p class="cientifico"><em>{{f.nombre_cientifico}}</em></p><p class="extracto" *ngIf="f.descripcion">{{f.descripcion}}</p><a class="consultar" [routerLink]="['/flora', f.slug]">Consultar ficha <span aria-hidden="true">→</span></a></div>
+      </article>
+    </div>
+  </section>
+  <aside class="flora-cierre"><div><span class="eyebrow">CONOCIMIENTO Y CONSERVACIÓN</span><h2>Descubre la naturaleza de Teya</h2><p>Explora las colecciones botánicas y conoce los espacios del jardín.</p></div><a routerLink="/jardin">Volver al jardín <span aria-hidden="true">↗</span></a></aside>
+</div>

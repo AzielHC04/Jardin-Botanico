@@ -1,0 +1,8 @@
+[functions.clip-crear-checkout]
+verify_jwt = false # El token privado de reserva es la credencial de esta operación.
+[functions.clip-webhook]
+verify_jwt = false # Clip no envía un JWT de Supabase; el resultado se verifica contra Clip.
+[functions.teya-asistente]
+verify_jwt = false # La función verifica el usuario mediante auth.getUser() de Supabase.
+[functions.clip-consultar-pago]
+verify_jwt = false # La función verifica el Bearer con auth.getUser() y comprueba usuario_id.

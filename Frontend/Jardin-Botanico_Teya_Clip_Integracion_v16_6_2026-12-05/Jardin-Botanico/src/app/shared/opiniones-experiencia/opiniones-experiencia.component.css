@@ -1,0 +1,38 @@
+:host{display:block;min-width:0}
+*{box-sizing:border-box}
+.teya-opiniones{max-width:1100px;margin:0 auto;padding:clamp(20px,3vw,35px);color:#173a2d;font-family:'Nunito Sans',sans-serif}
+.opiniones-etiqueta{display:block;font-size:11px;letter-spacing:.16em;font-weight:800;color:#ad8757;margin-bottom:9px}
+.teya-opiniones h2,.teya-opiniones h3{font-family:'Playfair Display',serif;color:#0b2b22;line-height:1.2}
+.teya-opiniones h2{font-size:clamp(26px,3.2vw,38px);margin:0 0 17px}
+.teya-opiniones h3{font-size:clamp(22px,2.5vw,29px);margin:0 0 10px}
+.opiniones-vacio,.formulario-introduccion{font-size:14px;line-height:1.7;color:#63776a;max-width:680px}
+.opiniones-lista{display:grid;gap:14px;margin:22px 0 28px}
+.teya-opiniones article{background:#fcfbf7;border:1px solid #e7e8df;border-radius:16px;padding:19px 21px;box-shadow:0 5px 18px rgba(10,43,34,.035)}
+.opinion-estrellas{display:block;color:#b68e57;font-size:19px;letter-spacing:.07em}
+.teya-opiniones article p{font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#304a3b;margin:11px 0}
+.teya-opiniones article small{color:#728276;font-size:12px}
+.opiniones-formulario{max-width:770px}
+.opiniones-formulario form{display:grid;gap:19px;margin-top:21px}
+.opiniones-campo{display:grid;gap:8px;min-width:0}
+.opiniones-campo label{font-size:14px;font-weight:800;color:#1d4333}
+.opiniones-campo select,.opiniones-campo textarea{display:block;width:100%;padding:13px 15px;border:1px solid #d6ded5;background:white;border-radius:12px;color:#173a2d;font:500 15px/1.55 'Nunito Sans',sans-serif;transition:border-color .18s,box-shadow .18s}
+.opiniones-campo textarea{resize:none;min-height:150px;height:160px;max-height:160px;overflow-y:auto}
+.opiniones-campo :is(select,textarea):focus-visible{outline:3px solid #bd9b67;outline-offset:2px;border-color:#547c66}
+.opinion-contador{text-align:right;font-size:12px;color:#77897a;font-variant-numeric:tabular-nums}
+.opinion-contador--limite{color:#915f25;font-weight:800}
+.opiniones-normas{padding:17px 19px;border:1px solid #e7ddc8;border-radius:15px;background:#fcf8ee}
+.opiniones-normas strong{display:block;font-size:14px;color:#765d36}
+.opiniones-normas p{color:#74674e;font-size:13px;line-height:1.65;margin:7px 0 0}
+.opiniones-formulario button{width:100%;min-height:49px;border:1px solid #0c372a;border-radius:12px;background:#0c372a;color:white;padding:13px 20px;font:800 15px 'Nunito Sans',sans-serif;cursor:pointer;transition:background .18s,transform .18s}
+.opiniones-formulario button:hover:not(:disabled){background:#185440;transform:translateY(-1px)}
+.opiniones-formulario button:disabled{opacity:.55;cursor:not-allowed}
+.opiniones-acceso{display:inline-flex;color:#0d4b37;font-weight:800;text-decoration:none;border-bottom:1px solid #b39b73;padding-bottom:5px;margin-top:8px}
+.opiniones-alerta{padding:17px 19px;border-radius:13px;font-size:14px;line-height:1.65;margin:16px 0 0}
+.opiniones-error{background:#fff2ef;border:1px solid #ecc8c0;color:#8e4137}
+.opiniones-exito{background:#eff6ef;border:1px solid #bcd8c1;color:#255f3e}
+@media(max-width:620px){.teya-opiniones{padding:20px 16px}.opiniones-campo textarea{height:150px;min-height:150px;max-height:150px}.opiniones-normas{padding:15px}}
+@media(prefers-reduced-motion:reduce){.opiniones-campo select,.opiniones-campo textarea,.opiniones-formulario button{transition:none}.opiniones-formulario button:hover:not(:disabled){transform:none}}
+
+/* Ayuda visible sin restringir las reseñas breves. */
+.opinion-sugerencia{font-size:12px;color:#60776a;line-height:1.55;margin:0}
+.opinion-validacion{font-size:12px;color:#8d5a27;line-height:1.5;margin:0}
